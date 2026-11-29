@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllamap – Your account</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#f5f6fb;--ink:#14163a;--mut:#565a80;--line:#e3e5f1;--pu:#6d5bd0;--pu2:#ece9fb}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0f26;--alt:#12153a;--ink:#eceefb;--mut:#a3a7cc;--line:#262a5a;--pu:#9a8cf0;--pu2:#25235a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15;margin:0}a{color:var(--pu)}
+header{border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;height:64px}
+.logo{font:700 22px 'Bricolage Grotesque';color:var(--ink);text-decoration:none;margin-right:auto}.logo b{color:var(--pu)}
+.w{max-width:640px;margin:32px auto;padding:0 20px}.hide{display:none!important}
+.btn{background:var(--pu);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 15px Figtree;cursor:pointer}.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.6}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tabs button{background:none;border:0;border-radius:8px;padding:8px 14px;color:var(--mut);font:600 15px Figtree;cursor:pointer}.tabs button[aria-selected=true]{background:var(--pu2);color:var(--pu)}
+.msg{margin-top:14px;padding:11px;border-radius:10px;background:var(--pu2);font-size:14px;display:none}
+.big{font:700 40px 'Bricolage Grotesque';color:var(--pu)}.fine{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:10px}.row>*{flex:1}.slot{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
+</style></head><body>
+<header><a class="logo" href="index.html">Sylla<b>map</b></a><button class="btn o hide" id="out">Log out</button></header>
+
+<div class="w" id="auth">
+ <div class="tabs" role="tablist"><button id="t-up" aria-selected="true">Sign up</button><button id="t-in" aria-selected="false">Log in</button></div>
+ <h1 id="ah">Create your account</h1><p class="fine">Your profile, study plan and history stay private to you.</p>
+ <form id="af"><label for="em">Email</label><input id="em" type="email" required autocomplete="email">
+ <label for="pw">Password</label><input id="pw" type="password" minlength="8" required autocomplete="new-password"><p class="fine">At least 8 characters.</p>
+ <button class="btn" id="ab" type="submit">Sign up</button> <button class="btn o" id="fg" type="button">Forgot password</button></form>
+ <div class="msg" id="am" role="status"></div></div>
+
+<div class="w hide" id="rec"><h1>Set a new password</h1><form id="rf"><label for="np">New password</label><input id="np" type="password" minlength="8" required><br><br><button class="btn" type="submit">Save password</button></form><div class="msg" id="rm" role="status"></div></div>
+
+<div class="w hide" id="app">
+ <div class="tabs" role="tablist"><button data-p="ov" aria-selected="true">Overview</button><button data-p="pl" aria-selected="false">Planner</button><button data-p="hi" aria-selected="false">History</button><button data-p="pr" aria-selected="false">Profile</button></div>
+
+ <section id="ov"><h1 id="hello">Welcome</h1>
+  <div class="card" id="cd"></div>
+  <div class="card"><h3>Daily target</h3><p class="fine">Enter how many topics or chapters you still have to cover.</p>
+   <label for="tp">Topics left</label><input id="tp" type="number" min="1"><p id="dt" style="margin-top:12px"></p></div></section>
+
+ <section id="pl" class="hide"><h1>Daily timetable</h1><p class="fine">Built from your study hours and work timings. Edit them in Profile.</p>
+  <label for="sb">Subjects (separate with commas)</label><input id="sb" placeholder="e.g. Polity, History, Geography"><br><br><button class="btn" id="mk">Make timetable</button>
+  <div class="card hide" id="tt"></div></section>
+
+ <section id="hi" class="hide"><h1>History</h1><div id="hl"></div></section>
+
+ <section id="pr" class="hide"><h1>Your preparation</h1><p class="fine" id="pn">Tell us about your preparation so we can build your plan.</p>
+  <form id="pf">
+   <label for="fn">Your name</label><input id="fn" required>
+   <label for="ex">Exam you are preparing for</label><select id="ex" required></select>
+   <div id="xo" class="hide"><label for="exo">Which exam?</label><input id="exo"></div>
+   <div class="row"><div><label for="ps">Preparing since</label><input id="ps" type="month"></div><div><label for="ty">Target year</label><select id="ty"></select></div></div>
+   <label for="ed">Exam date (optional)</label><input id="ed" type="date">
+   <label for="sm">How are you preparing?</label><select id="sm"><option>Self study</option><option>Coaching institute</option><option>Online course</option><option>Mix of these</option></select>
+   <label for="ma">Study material you use</label><textarea id="ma" rows="3" placeholder="Books, notes, channels or courses you follow"></textarea>
+   <label for="wk">Are you working?</label><select id="wk"><option value="no">No</option><option value="yes">Yes</option></select>
+   <div id="wt" class="row hide"><div><label for="ws">Work starts</label><input id="ws" type="time"></div><div><label for="we">Work ends</label><input id="we" type="time"></div></div>
+   <label for="dh">Hours you can study each day</label><input id="dh" type="number" min="1" max="14" step="0.5">
+   <br><br><button class="btn" type="submit">Save profile</button></form><div class="msg" id="pm" role="status"></div></section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9/dist/umd/supabase.js"></script>
+<script>
+// Paste your Supabase Project URL and anon (publishable) key. Never paste a service_role or secret key here.
+const SUPABASE_URL="https://prgbzkascygyzstsuore.supabase.co", SUPABASE_KEY="sb_publishable_GiNeTcOMeQZp2k-UiKUQHw_GyfOrY_a";
+const $=id=>document.getElementById(id), msg=(id,t)=>{const m=$(id);m.textContent=t;m.style.display='block'};
+const EXAMS=["UPSC Civil Services","SSC CGL","JEE Main","JEE Advanced","NEET UG","GATE","CAT","CUET","Bank exams (IBPS/SBI)","State PSC","NDA","CLAT","Class 10 or 12 boards","University exams","Other"];
+$('ex').innerHTML='<option value="">Choose…</option>'+EXAMS.map(e=>`<option>${e}</option>`).join('');
+const Y=new Date().getFullYear();$('ty').innerHTML=[0,1,2,3,4].map(i=>`<option>${Y+i}</option>`).join('');
+let mode='up',sb,user,prof=null;
+if(!SUPABASE_URL||!SUPABASE_KEY){msg('am','Accounts are not connected yet. Please check back soon.');$('ab').disabled=true}else sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function setMode(m){mode=m;$('t-up').setAttribute('aria-selected',m=='up');$('t-in').setAttribute('aria-selected',m=='in');$('ah').textContent=m=='up'?'Create your account':'Welcome back';$('ab').textContent=m=='up'?'Sign up':'Log in';$('pw').autocomplete=m=='up'?'new-password':'current-password'}
+$('t-up').onclick=()=>setMode('up');$('t-in').onclick=()=>setMode('in');if(location.hash=='#signup')setMode('up');
+$('af').onsubmit=async e=>{e.preventDefault();if(!sb)return;$('ab').disabled=true;const c={email:$('em').value,password:$('pw').value};
+ if(mode=='up'){const{data,error}=await sb.auth.signUp({...c,options:{emailRedirectTo:location.origin+location.pathname}});
+  msg('am',error?error.message:(data.session?'Account created.':'Check your email and tap the link to confirm your account, then log in.'))}
+ else{const{error}=await sb.auth.signInWithPassword(c);if(error)msg('am',error.message)}$('ab').disabled=false};
+$('fg').onclick=async()=>{if(!sb)return;if(!$('em').value)return msg('am','Enter your email first.');const{error}=await sb.auth.resetPasswordForEmail($('em').value,{redirectTo:location.origin+location.pathname});msg('am',error?error.message:'If that email has an account, a reset link is on its way.')};
+$('rf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$('np').value});msg('rm',error?error.message:'Password updated. You are logged in.');if(!error)setTimeout(()=>{$('rec').classList.add('hide');boot()},1200)};
+$('out').onclick=()=>sb.auth.signOut();
+if(sb)sb.auth.onAuthStateChange((ev,s)=>{user=s&&s.user;if(ev=='PASSWORD_RECOVERY'){$('auth').classList.add('hide');$('rec').classList.remove('hide');return}boot()});
+async function boot(){const on=!!user;$('auth').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);$('out').classList.toggle('hide',!on);if(!on)return;
+ const{data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();prof=data;fill();show(prof?'ov':'pr');hist()}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
+function show(p){document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-selected',b.dataset.p==p));['ov','pl','hi','pr'].forEach(s=>$(s).classList.toggle('hide',s!=p));if(p=='ov')ov()}
+$('ex').onchange=()=>$('xo').classList.toggle('hide',$('ex').value!='Other');$('wk').onchange=()=>$('wt').classList.toggle('hide',$('wk').value!='yes');
+function fill(){if(!prof)return;const p=prof,e=EXAMS.includes(p.exam)?p.exam:'Other';$('fn').value=p.full_name||'';$('ex').value=e;$('exo').value=e=='Other'?p.exam:'';$('ps').value=p.prep_start||'';$('ty').value=p.target_year||Y;$('ed').value=p.exam_date||'';$('sm').value=p.study_mode||'Self study';$('ma').value=p.material||'';$('wk').value=p.working?'yes':'no';$('ws').value=(p.work_start||'').slice(0,5);$('we').value=(p.work_end||'').slice(0,5);$('dh').value=p.daily_hours||'';$('ex').onchange();$('wk').onchange();$('pn').textContent='Update this any time.'}
+$('pf').onsubmit=async e=>{e.preventDefault();const x=$('ex').value=='Other'?($('exo').value||'Other'):$('ex').value,w=$('wk').value=='yes';
+ const row={id:user.id,full_name:$('fn').value,exam:x,prep_start:$('ps').value||null,target_year:+$('ty').value,exam_date:$('ed').value||null,study_mode:$('sm').value,material:$('ma').value,working:w,work_start:w?$('ws').value||null:null,work_end:w?$('we').value||null:null,daily_hours:+$('dh').value||null,updated_at:new Date().toISOString()};
+ const{error}=await sb.from('profiles').upsert(row);msg('pm',error?error.message:'Saved.');if(!error){prof=row;show('ov')}};
+function ov(){if(!prof)return;$('hello').textContent='Hi '+prof.full_name.split(' ')[0]+', '+prof.exam;
+ const d=prof.exam_date?Math.ceil((new Date(prof.exam_date)-new Date())/864e5):null;
+ $('cd').innerHTML=d===null?'<h3>Countdown</h3><p class="fine">Add your exam date in Profile to see the days left.</p>':d>=0?`<h3>Days left</h3><div class="big">${d}</div><p class="fine">until ${prof.exam_date}</p>`:'<h3>Countdown</h3><p class="fine">That exam date has passed. Update it in Profile.</p>';
+ const calc=()=>{const n=+$('tp').value;$('dt').textContent=!n?'':d===null||d<1||!prof.daily_hours?'Add a future exam date and your daily study hours in Profile.':`You have about ${(d*prof.daily_hours).toFixed(0)} study hours left, which is ${(d*prof.daily_hours/n).toFixed(1)} hours per topic. To finish them all, cover ${(n/d).toFixed(2)} topics a day.`};$('tp').oninput=calc;calc()}
+$('mk').onclick=()=>{const H=+prof.daily_hours||0,subs=$('sb').value.split(',').map(s=>s.trim()).filter(Boolean),t=s=>{const[a,b]=s.split(':');return+a+b/60},f=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round(h%1*60)).padStart(2,'0');
+ const box=$('tt');box.classList.remove('hide');if(!H||!subs.length){box.textContent='Add your daily study hours in Profile and at least one subject.';return}
+ const win=prof.working&&prof.work_start&&prof.work_end?[[6,t(prof.work_start)-1],[t(prof.work_end)+1,22]]:[[6,22]];let left=H,i=0,out=[];
+ for(const[a,b]of win){let x=a;while(left>0&&x+.5<=b){const e=Math.min(x+1,b,x+left);out.push([x,e,subs[i++%subs.length]]);left-=e-x;x=e}}
+ box.innerHTML=out.map(o=>`<div class="slot"><span>${f(o[0])} – ${f(o[1])}</span><b></b></div>`).join('')+(left>0?`<p class="fine">Only ${(H-left).toFixed(1)} of your ${H} hours fit around your work timings.</p>`:'<p class="fine">Take a short break between blocks.</p>');
+ box.querySelectorAll('b').forEach((b,k)=>b.textContent=out[k][2])};
+async function hist(){const{data,error}=await sb.from('analyses').select('*').order('created_at',{ascending:false});const l=$('hl');l.textContent='';
+ if(error||!data||!data.length){l.innerHTML='<div class="card"><p>No analyses yet.</p><p class="fine">When Syllamap\'s paper analysis opens, each one you run will be saved here.</p></div>';return}
+ data.forEach(a=>{const d=document.createElement('div');d.className='card';d.textContent=(a.title||a.exam||'Analysis')+' · '+new Date(a.created_at).toLocaleDateString();l.appendChild(d)})}
+</script></body></html>
