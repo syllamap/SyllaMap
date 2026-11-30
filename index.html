@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syllamap – Study what past papers actually ask</title>
 <meta name="description" content="Upload previous year question papers and your syllabus. Syllamap shows which topics are asked most, with the evidence, and builds practice questions.">
+<link rel="canonical" href="https://syllamap.github.io/SyllaMap/"><meta name="theme-color" content="#14194d"><meta property="og:type" content="website"><meta property="og:title" content="Syllamap – Study what past papers actually ask"><meta property="og:description" content="Upload past papers and your syllabus. See which topics are asked most, with the evidence."><meta property="og:url" content="https://syllamap.github.io/SyllaMap/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314194d'/><path d='M8 22 L14 12 L18 18 L24 8' stroke='%23a99cec' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -39,17 +40,18 @@ label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
 input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .msg{margin-top:16px;padding:12px;border-radius:10px;background:var(--pu2);font-size:14px;display:none}
 .hide{display:none}
+.legal{max-width:68ch;margin:48px auto;padding:0 20px}.legal h1{font-size:30px}.legal h2{font-size:18px;margin-top:22px}.ci{display:flex;gap:16px;align-items:center;margin:16px 0}.ci img{width:84px;height:84px;border-radius:50%;object-fit:cover}.ci p{margin:2px 0}.fine{font-size:13px;color:var(--mut);margin:10px 0}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.g3{grid-template-columns:1fr}header a.l{display:none}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.g3{grid-template-columns:1fr}header a.l:not(.al){display:none}}
 </style></head><body>
-<header><div class="w"><a class="logo" href="#/">Sylla<b>map</b></a><a class="l" href="#how">How it works</a><a class="l" href="#faq">Questions</a><a class="l" href="#/contact">Contact</a><a class="l" href="#/login">Log in</a><a class="btn" href="#/signup">Join the waitlist</a></div></header>
+<header><div class="w"><a class="logo" href="#/">Sylla<b>map</b></a><a class="l" href="#how">How it works</a><a class="l" href="#faq">Questions</a><a class="l" href="#/guides">Guides</a><a class="l" href="#/contact">Contact</a><a class="l al" href="app.html">Log in</a><a class="btn" href="app.html#signup">Sign up</a></div></header>
 
 <div id="home">
 <div class="w hero">
  <div>
   <h1>Study what past papers actually ask.</h1>
   <p>Upload previous year question papers and your syllabus. Syllamap counts which topics come up, shows you the exact questions behind every count, and writes fresh practice questions for the gaps.</p>
-  <div class="cta"><a class="btn" href="#/signup">Join the waitlist</a><a class="btn o" href="#how">See how it works</a></div>
+  <div class="cta"><a class="btn" href="app.html#signup">Create free account</a><a class="btn o" href="#how">See how it works</a></div>
  </div>
  <div class="pv" role="img" aria-label="Preview of a topic frequency screen using sample data">
   <h3>Topic frequency</h3><small>Preview screen</small>
@@ -82,39 +84,74 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section class="a"><div class="w"><h2>An honest note on predictions</h2>
  <div class="honest"><p>Syllamap shows what is statistically likely based on the papers you upload. It cannot know what a future paper will contain, and no tool can. If you upload too few papers to see a pattern, Syllamap says so instead of guessing.</p></div></div></section>
 
-<section id="faq"><div class="w"><h2>Questions</h2><p class="lead"></p>
- <details><summary>Is Syllamap available yet?</summary><p>Not yet. It is being built. Join the waitlist and you will hear when early access opens.</p></details>
+<section id="faq"><div class="w"><h2>Questions</h2>
+ <details><summary>Is Syllamap available yet?</summary><p>Partly. You can create a free account now and use the study planner and countdown. The paper analysis is still being built.</p></details>
  <details><summary>Which exams does it work with?</summary><p>Any exam where you have previous papers as PDFs and a syllabus.</p></details>
  <details><summary>Will it make up old questions?</summary><p>No. Historical questions come only from your uploads and always show their source year. Generated questions are labelled.</p></details>
+ <details><summary>What happens to my email?</summary><p>We use it to run your account and to send messages such as email confirmation and password reset. You can ask us to delete it any time. See the <a href="#/privacy">privacy page</a>.</p></details>
  <details><summary>Is it free?</summary><p>Pricing is not decided yet.</p></details>
 </div></section>
 </div>
 
-<div id="signup" class="auth hide"><h1>Join the waitlist</h1><p>Syllamap is not open yet. Leave your email and we will tell you when it is.</p>
- <form id="wl"><label for="e1">Email</label><input id="e1" type="email" required autocomplete="email"><br><br><button class="btn" type="submit">Join the waitlist</button></form><div class="msg" id="m1"></div></div>
 
-<div id="login" class="auth hide"><h1>Log in</h1><p>Accounts are not open yet. Join the waitlist to get early access.</p>
- <form id="lg"><label for="e2">Email</label><input id="e2" type="email" required autocomplete="email"><label for="p2">Password</label><input id="p2" type="password" required autocomplete="current-password"><br><br><button class="btn" type="submit">Log in</button></form><div class="msg" id="m2"></div>
- <p><a href="#/signup">Join the waitlist</a></p></div>
+<div id="privacy" class="legal hide"><h1>Privacy</h1><p class="fine">Last updated: November 2026</p>
+<h2>What we collect</h2><p>If you use the contact form we receive your name, email and message. If you create an account we also store your name, email, mobile number and the profile details you choose to give: your exam, when you started preparing, how you study, your target year, your study hours and your work timings. The mobile number is not verified. If you sign in with Google, Google shares your name and email with us.</p>
+<h2>How we use it</h2><p>We use your email to run your account and send account messages such as confirmation and password reset, and your message to reply to you. We do not sell your information.</p>
+<h2>Who handles it</h2><p>Form entries are sent to us through the Web3Forms service, and account data is stored with Supabase. If you message us on WhatsApp, that chat is handled by WhatsApp under its own policy. This site is hosted on GitHub Pages and loads fonts from Google Fonts, so those services may see your IP address when you visit.</p>
+<h2>Cookies and tracking</h2><p>We do not currently run ads or tracking cookies. If that changes, we will update this page.</p>
+<h2>Your choices</h2><p>To have your details deleted, send a request through the <a href="#/contact">contact form</a>.</p></div>
+
+<div id="guides" class="legal hide"><h1>Guides</h1><p class="fine">Short, practical reads for exam preparation.</p>
+<details open><summary>How to use past papers to plan your study</summary>
+<p>1. Collect as many previous papers as you can find, and the official syllabus.</p>
+<p>2. Put every question under a subject, chapter and topic.</p>
+<p>3. For each topic, count the number of different years it appeared in, not only the number of questions. A topic that shows up every year matters more than one that appeared a lot in a single year.</p>
+<p>4. Note the marks each topic carries, and look at the latest few years separately, because exam patterns change.</p>
+<p>5. Compare your list with the syllabus. Topics that were never asked are not safe to skip, but they can wait until the frequent topics are strong.</p>
+<p>6. Practise old questions under timed conditions, then write your own questions on the same topics.</p>
+<p>Past papers show what was likely. They cannot promise what will come, so keep covering the full syllabus.</p></details>
+<details><summary>A daily study plan that fits real life</summary>
+<p>1. Start with the hours you actually have, after classes or work, not the hours you wish you had.</p>
+<p>2. Split them into blocks of about an hour and rotate subjects so one subject does not take over.</p>
+<p>3. Keep one block a week for revision and one for a timed practice test.</p>
+<p>4. Leave a spare day each week for what slipped.</p>
+<p>5. Look at your plan every Sunday and change it based on what really happened.</p>
+<p>The <a href="app.html">planner in your account</a> builds a daily timetable from your study hours and work timings.</p></details></div>
+
+<div id="terms" class="legal hide"><h1>Terms</h1><p class="fine">Last updated: November 2026</p>
+<h2>Early stage</h2><p>Syllamap is still being built. The site and what it describes may change, and features may not be available yet.</p>
+<h2>Predictions are not guarantees</h2><p>Syllamap shows what is statistically likely from past papers. It cannot tell you what a future exam will contain. Please do not rely on it as your only way to prepare.</p>
+<h2>No affiliation</h2><p>Syllamap is not affiliated with any examination board or conducting body.</p>
+<h2>No warranty</h2><p>The site is provided as is, without promises about accuracy or availability.</p>
+<h2>Changes</h2><p>We may update these terms. The date above shows the latest version.</p></div>
+
 
 <div id="contact" class="auth hide"><h1>Contact us</h1><p>Questions, feedback or ideas? Send a message and we will reply by email.</p>
- <form id="ct"><label for="n3">Name</label><input id="n3" type="text" required autocomplete="name"><label for="e3">Email</label><input id="e3" type="email" required autocomplete="email"><label for="t3">Message</label><textarea id="t3" rows="5" required></textarea><br><br><button class="btn" type="submit">Send message</button></form><div class="msg" id="m3"></div></div>
+ <div id="ci" class="ci"></div>
+ <form id="ct"><label for="n3">Name</label><input id="n3" type="text" required autocomplete="name"><label for="e3">Email</label><input id="e3" type="email" required autocomplete="email"><label for="t3">Message</label><textarea id="t3" rows="5" required></textarea><input type="checkbox" id="b3" tabindex="-1" autocomplete="off" style="display:none"><p class="fine">We use your details only to reply. See the <a href="#/privacy">privacy page</a>.</p><button class="btn" type="submit">Send message</button></form><div class="msg" role="status" id="m3"></div></div>
 
-<footer><div class="w"><span>© Syllamap. Predictions show likelihood, not certainty.</span><span><a href="#/signup">Waitlist</a> · <a href="#/contact">Contact</a> · <a href="#/login">Log in</a></span></div></footer>
+<footer><div class="w"><span>© Syllamap. Predictions show likelihood, not certainty.</span><span><a href="app.html">Log in</a> · <a href="#/guides">Guides</a> · <a href="#/contact">Contact</a> · <a href="#/privacy">Privacy</a> · <a href="#/terms">Terms</a></span></div></footer>
 <script>
-// To collect emails and messages for free: get an access key at web3forms.com (they email it to you), then paste it between the quotes.
+// Web3Forms access key (public by design). Form entries go to the email it was created with.
 const ACCESS_KEY="b4b3dd26-73f6-456e-b214-2493319e096a";
+// Fill these in to show them on the Contact page. whatsapp = country code + number, digits only (a button opens a WhatsApp chat; the number is not shown as text). Leave a line empty to hide it. Put your photo in the repo as photo.jpg.
+const CONTACT={name:"",whatsapp:"",email:"",photo:"photo.jpg"};
 const $=id=>document.getElementById(id);
-const v={home:$('home'),signup:$('signup'),login:$('login'),contact:$('contact')};
-function route(){const h=location.hash;const k=h==='#/signup'?'signup':h==='#/login'?'login':h==='#/contact'?'contact':'home';
+const v={home:$('home'),contact:$('contact'),privacy:$('privacy'),terms:$('terms'),guides:$('guides')};
+function route(){const h=location.hash;const k={'#/contact':'contact','#/privacy':'privacy','#/terms':'terms','#/guides':'guides'}[h]||'home';
  for(const n in v)v[n].classList.toggle('hide',n!==k);if(k==='home'&&h.length>2&&!h.startsWith('#/')){const t=document.querySelector(h);t&&t.scrollIntoView()}else window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
+(()=>{const c=CONTACT,b=$('ci');let h='';if(c.photo)h+=`<img src="${c.photo}" alt="${c.name||'Syllamap'}" onerror="this.remove()">`;
+ const d=document.createElement('div');if(c.name){const p=document.createElement('p');p.innerHTML='<b></b>';p.firstChild.textContent=c.name;d.appendChild(p)}
+ if(c.email){const p=document.createElement('p'),a=document.createElement('a');a.href='mailto:'+c.email;a.textContent=c.email;p.appendChild(a);d.appendChild(p)}
+ if(c.whatsapp){const a=document.createElement('a');a.className='btn';a.href='https://wa.me/'+c.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent('Hi Syllamap, I need help with ');a.target='_blank';a.rel='noopener';a.textContent='Chat on WhatsApp';d.appendChild(a)}
+ b.innerHTML=h;if(d.children.length)b.appendChild(d);else if(!h)b.remove()})();
 function show(id,t){const m=$(id);m.textContent=t;m.style.display='block'}
-async function send(data,id,ok){
+async function send(data,id,ok,form){
  if(!ACCESS_KEY){show(id,'This form is not connected yet, so nothing was sent. Please check back soon.');return}
+ const b=form.querySelector('button');b.disabled=true;
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ACCESS_KEY,...data})});
-  const j=await r.json();show(id,j.success?ok:'Something went wrong. Please try again.')}catch(x){show(id,'Could not reach the server. Please try again.')}}
-$('wl').onsubmit=e=>{e.preventDefault();send({subject:'Syllamap waitlist signup',email:$('e1').value},'m1','You are on the list. Thank you.')};
-$('ct').onsubmit=e=>{e.preventDefault();send({subject:'Syllamap contact message',name:$('n3').value,email:$('e3').value,message:$('t3').value},'m3','Message sent. We will reply by email.')};
-$('lg').onsubmit=e=>{e.preventDefault();show('m2','Accounts are not open yet. Join the waitlist to get early access.')};
+  const j=await r.json();if(j.success)form.reset();show(id,j.success?ok:'Something went wrong. Please try again.')}catch(x){show(id,'Could not reach the server. Please try again.')}
+ b.disabled=false}
+$('ct').onsubmit=e=>{e.preventDefault();send({subject:'Syllamap contact message',name:$('n3').value,email:$('e3').value,message:$('t3').value,botcheck:$('b3').checked},'m3','Message sent. We will reply by email.',e.target)};
 </script></body></html>

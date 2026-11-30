@@ -26,12 +26,18 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 <div class="w" id="auth">
  <div class="tabs" role="tablist"><button id="t-up" aria-selected="true">Sign up</button><button id="t-in" aria-selected="false">Log in</button></div>
  <h1 id="ah">Create your account</h1><p class="fine">Your profile, study plan and history stay private to you.</p>
- <form id="af"><label for="em">Email</label><input id="em" type="email" required autocomplete="email">
+ <button class="btn o" id="gg" type="button" style="width:100%;margin-top:14px">Continue with Google</button><p class="fine" style="text-align:center">or use your email</p>
+ <form id="af"><div id="sf"><label for="nm">Full name</label><input id="nm" autocomplete="name" required><label for="mb">Mobile number</label><input id="mb" type="tel" autocomplete="tel" pattern="[0-9+ ]{8,16}" placeholder="+91 98765 43210" required><p class="fine">For help and updates. Your number is not verified.</p></div>
+ <label for="em">Email</label><input id="em" type="email" required autocomplete="email">
  <label for="pw">Password</label><input id="pw" type="password" minlength="8" required autocomplete="new-password"><p class="fine">At least 8 characters.</p>
- <button class="btn" id="ab" type="submit">Sign up</button> <button class="btn o" id="fg" type="button">Forgot password</button></form>
+ <p class="fine hide" id="lk"><a href="#" id="fg">Forgot password?</a> · <a href="#" id="rs">Resend confirmation code</a> · <a href="#" id="lc">Email me a code instead</a></p><button class="btn" id="ab" type="submit">Sign up</button></form>
  <div class="msg" id="am" role="status"></div></div>
 
 <div class="w hide" id="rec"><h1>Set a new password</h1><form id="rf"><label for="np">New password</label><input id="np" type="password" minlength="8" required><br><br><button class="btn" type="submit">Save password</button></form><div class="msg" id="rm" role="status"></div></div>
+
+<div class="w hide" id="otp"><h1>Enter your code</h1><p class="fine" id="op"></p>
+ <form id="of"><label for="oc">6-digit code</label><input id="oc" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required><br><br>
+ <button class="btn" id="ob" type="submit">Verify</button> <button class="btn o" id="orsd" type="button">Send a new code</button> <button class="btn o" id="obk" type="button">Back</button></form><div class="msg" id="om" role="status"></div></div>
 
 <div class="w hide" id="app">
  <div class="tabs" role="tablist"><button data-p="ov" aria-selected="true">Overview</button><button data-p="pl" aria-selected="false">Planner</button><button data-p="hi" aria-selected="false">History</button><button data-p="pr" aria-selected="false">Profile</button></div>
@@ -49,7 +55,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 
  <section id="pr" class="hide"><h1>Your preparation</h1><p class="fine" id="pn">Tell us about your preparation so we can build your plan.</p>
   <form id="pf">
-   <label for="fn">Your name</label><input id="fn" required>
+   <label for="fn">Your name</label><input id="fn" required><label for="mo">Mobile number</label><input id="mo" type="tel" pattern="[0-9+ ]{8,16}">
    <label for="ex">Exam you are preparing for</label><select id="ex" required></select>
    <div id="xo" class="hide"><label for="exo">Which exam?</label><input id="exo"></div>
    <div class="row"><div><label for="ps">Preparing since</label><input id="ps" type="month"></div><div><label for="ty">Target year</label><select id="ty"></select></div></div>
@@ -71,25 +77,38 @@ const EXAMS=["UPSC Civil Services","SSC CGL","JEE Main","JEE Advanced","NEET UG"
 $('ex').innerHTML='<option value="">Choose…</option>'+EXAMS.map(e=>`<option>${e}</option>`).join('');
 const Y=new Date().getFullYear();$('ty').innerHTML=[0,1,2,3,4].map(i=>`<option>${Y+i}</option>`).join('');
 let mode='up',sb,user,prof=null;
-if(!SUPABASE_URL||!SUPABASE_KEY){msg('am','Accounts are not connected yet. Please check back soon.');$('ab').disabled=true}else sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-function setMode(m){mode=m;$('t-up').setAttribute('aria-selected',m=='up');$('t-in').setAttribute('aria-selected',m=='in');$('ah').textContent=m=='up'?'Create your account':'Welcome back';$('ab').textContent=m=='up'?'Sign up':'Log in';$('pw').autocomplete=m=='up'?'new-password':'current-password'}
+if(!SUPABASE_URL||!SUPABASE_KEY){msg('am','Accounts are not connected yet. Please check back soon.');$('ab').disabled=true;$('gg').disabled=true}else sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function setMode(m){mode=m;$('sf').classList.toggle('hide',m!='up');$('nm').required=$('mb').required=m=='up';$('t-up').setAttribute('aria-selected',m=='up');$('t-in').setAttribute('aria-selected',m=='in');$('lk').classList.toggle('hide',m=='up');$('ah').textContent=m=='up'?'Create your account':'Welcome back';$('ab').textContent=m=='up'?'Sign up':'Log in';$('pw').autocomplete=m=='up'?'new-password':'current-password'}
+$('gg').onclick=()=>sb&&sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 $('t-up').onclick=()=>setMode('up');$('t-in').onclick=()=>setMode('in');if(location.hash=='#signup')setMode('up');
 $('af').onsubmit=async e=>{e.preventDefault();if(!sb)return;$('ab').disabled=true;const c={email:$('em').value,password:$('pw').value};
- if(mode=='up'){const{data,error}=await sb.auth.signUp({...c,options:{emailRedirectTo:location.origin+location.pathname}});
-  msg('am',error?error.message:(data.session?'Account created.':'Check your email and tap the link to confirm your account, then log in.'))}
+ if(mode=='up'){const{data,error}=await sb.auth.signUp({...c,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:$('nm').value,mobile:$('mb').value}}});
+  error?msg('am',error.message):!data.session?startOtp(c.email,'signup'):msg('am','Account created.')}
  else{const{error}=await sb.auth.signInWithPassword(c);if(error)msg('am',error.message)}$('ab').disabled=false};
-$('fg').onclick=async()=>{if(!sb)return;if(!$('em').value)return msg('am','Enter your email first.');const{error}=await sb.auth.resetPasswordForEmail($('em').value,{redirectTo:location.origin+location.pathname});msg('am',error?error.message:'If that email has an account, a reset link is on its way.')};
-$('rf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$('np').value});msg('rm',error?error.message:'Password updated. You are logged in.');if(!error)setTimeout(()=>{$('rec').classList.add('hide');boot()},1200)};
+$('fg').onclick=async e=>{e.preventDefault();if(!sb)return;if(!$('em').value)return msg('am','Enter your email first.');const{error}=await sb.auth.resetPasswordForEmail($('em').value,{redirectTo:location.origin+location.pathname});error?msg('am',error.message):startOtp($('em').value,'recovery')};
+$('rs').onclick=async e=>{e.preventDefault();if(!sb)return;if(!$('em').value)return msg('am','Enter your email first.');const{error}=await sb.auth.resend({type:'signup',email:$('em').value,options:{emailRedirectTo:location.origin+location.pathname}});error?msg('am',error.message):startOtp($('em').value,'signup')};
+let pend=null,rec=false;
+function startOtp(email,type){pend={email,type};$('auth').classList.add('hide');$('otp').classList.remove('hide');$('op').textContent='We sent a 6-digit code to '+email+' (if an account can use it). It can take a minute, so check spam too.';$('oc').value='';$('om').style.display='none'}
+$('obk').onclick=()=>{$('otp').classList.add('hide');$('auth').classList.remove('hide')};
+$('of').onsubmit=async e=>{e.preventDefault();$('ob').disabled=true;if(pend.type=='recovery')rec=true;
+ const{error}=await sb.auth.verifyOtp({email:pend.email,token:$('oc').value.trim(),type:pend.type});
+ if(error){rec=false;msg('om','That code did not work. Check it, or send a new code.')}else{$('otp').classList.add('hide');if(pend.type=='recovery')$('rec').classList.remove('hide')}
+ $('ob').disabled=false};
+$('orsd').onclick=async()=>{const{email,type}=pend;let x;
+ if(type=='signup')x=await sb.auth.resend({type:'signup',email});else if(type=='recovery')x=await sb.auth.resetPasswordForEmail(email);else x=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+ msg('om',x.error?x.error.message:'A new code is on its way.')};
+$('lc').onclick=async e=>{e.preventDefault();if(!sb)return;if(!$('em').value)return msg('am','Enter your email first.');const{error}=await sb.auth.signInWithOtp({email:$('em').value,options:{shouldCreateUser:false}});error?msg('am',error.message):startOtp($('em').value,'email')};
+$('rf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$('np').value});msg('rm',error?error.message:'Password updated. You are logged in.');if(!error)setTimeout(()=>{rec=false;$('rec').classList.add('hide');boot()},1200)};
 $('out').onclick=()=>sb.auth.signOut();
-if(sb)sb.auth.onAuthStateChange((ev,s)=>{user=s&&s.user;if(ev=='PASSWORD_RECOVERY'){$('auth').classList.add('hide');$('rec').classList.remove('hide');return}boot()});
-async function boot(){const on=!!user;$('auth').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);$('out').classList.toggle('hide',!on);if(!on)return;
- const{data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();prof=data;fill();show(prof?'ov':'pr');hist()}
+if(sb)sb.auth.onAuthStateChange((ev,s)=>{user=s&&s.user;if(ev=='PASSWORD_RECOVERY'||rec){$('auth').classList.add('hide');$('otp').classList.add('hide');$('rec').classList.remove('hide');return}boot()});
+async function boot(){const on=!!user;$('auth').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);if(on)$('otp').classList.add('hide');$('out').classList.toggle('hide',!on);if(!on)return;
+ const{data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();prof=data;fill();if(!prof){const m=user.user_metadata||{};$('fn').value=m.full_name||m.name||'';$('mo').value=m.mobile||''}show(prof?'ov':'pr');hist()}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
 function show(p){document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-selected',b.dataset.p==p));['ov','pl','hi','pr'].forEach(s=>$(s).classList.toggle('hide',s!=p));if(p=='ov')ov()}
 $('ex').onchange=()=>$('xo').classList.toggle('hide',$('ex').value!='Other');$('wk').onchange=()=>$('wt').classList.toggle('hide',$('wk').value!='yes');
-function fill(){if(!prof)return;const p=prof,e=EXAMS.includes(p.exam)?p.exam:'Other';$('fn').value=p.full_name||'';$('ex').value=e;$('exo').value=e=='Other'?p.exam:'';$('ps').value=p.prep_start||'';$('ty').value=p.target_year||Y;$('ed').value=p.exam_date||'';$('sm').value=p.study_mode||'Self study';$('ma').value=p.material||'';$('wk').value=p.working?'yes':'no';$('ws').value=(p.work_start||'').slice(0,5);$('we').value=(p.work_end||'').slice(0,5);$('dh').value=p.daily_hours||'';$('ex').onchange();$('wk').onchange();$('pn').textContent='Update this any time.'}
+function fill(){if(!prof)return;const p=prof,e=EXAMS.includes(p.exam)?p.exam:'Other';$('fn').value=p.full_name||'';$('mo').value=p.mobile||'';$('ex').value=e;$('exo').value=e=='Other'?p.exam:'';$('ps').value=p.prep_start||'';$('ty').value=p.target_year||Y;$('ed').value=p.exam_date||'';$('sm').value=p.study_mode||'Self study';$('ma').value=p.material||'';$('wk').value=p.working?'yes':'no';$('ws').value=(p.work_start||'').slice(0,5);$('we').value=(p.work_end||'').slice(0,5);$('dh').value=p.daily_hours||'';$('ex').onchange();$('wk').onchange();$('pn').textContent='Update this any time.'}
 $('pf').onsubmit=async e=>{e.preventDefault();const x=$('ex').value=='Other'?($('exo').value||'Other'):$('ex').value,w=$('wk').value=='yes';
- const row={id:user.id,full_name:$('fn').value,exam:x,prep_start:$('ps').value||null,target_year:+$('ty').value,exam_date:$('ed').value||null,study_mode:$('sm').value,material:$('ma').value,working:w,work_start:w?$('ws').value||null:null,work_end:w?$('we').value||null:null,daily_hours:+$('dh').value||null,updated_at:new Date().toISOString()};
+ const row={id:user.id,full_name:$('fn').value,mobile:$('mo').value||null,exam:x,prep_start:$('ps').value||null,target_year:+$('ty').value,exam_date:$('ed').value||null,study_mode:$('sm').value,material:$('ma').value,working:w,work_start:w?$('ws').value||null:null,work_end:w?$('we').value||null:null,daily_hours:+$('dh').value||null,updated_at:new Date().toISOString()};
  const{error}=await sb.from('profiles').upsert(row);msg('pm',error?error.message:'Saved.');if(!error){prof=row;show('ov')}};
 function ov(){if(!prof)return;$('hello').textContent='Hi '+prof.full_name.split(' ')[0]+', '+prof.exam;
  const d=prof.exam_date?Math.ceil((new Date(prof.exam_date)-new Date())/864e5):null;
