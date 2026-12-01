@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Syllamap – Admin</title>
+<style>
+:root{--bg:#fff;--ink:#14163a;--mut:#565a80;--line:#e3e5f1;--pu:#6d5bd0;--pu2:#ece9fb}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0f26;--ink:#eceefb;--mut:#a3a7cc;--line:#262a5a;--pu:#9a8cf0;--pu2:#25235a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 20px 64px}h1{font-size:26px;margin:8px 0}a{color:var(--pu)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.btn{background:var(--pu);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 15px system-ui;cursor:pointer}.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.6}
+.msg{margin-top:14px;padding:11px;border-radius:10px;background:var(--pu2);font-size:14px;display:none}.hide{display:none!important}.f{color:var(--mut);font-size:13px}
+img#pv{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:8px 0}
+</style></head><body><main>
+<h1>Syllamap admin</h1>
+<div id="lg"><p class="f">Log in with the admin account to edit site details.</p>
+ <button class="btn o" id="gg" style="width:100%">Continue with Google</button><p class="f" style="text-align:center">or use an emailed code</p>
+ <form id="ef"><label for="em">Email</label><input id="em" type="email" required><br><br><button class="btn" id="eb" type="submit">Send code</button></form>
+ <form id="cf" class="hide"><label for="cd">6-digit code</label><input id="cd" inputmode="numeric" maxlength="8" required><br><br><button class="btn" type="submit">Verify</button></form>
+ <div class="msg" id="lm" role="status"></div></div>
+<div id="ad" class="hide">
+ <p class="f">Changes show on the website within a minute. <a href="#" id="out">Log out</a> · <a href="index.html#/contact">View Contact page</a></p>
+ <form id="sf">
+  <label>Photo (shown on the About page)</label><img id="pv" alt="" class="hide"><input id="ph" type="file" accept="image/*"><p class="f">It is cropped to a square and shrunk automatically.</p>
+  <label for="nm">Name</label><input id="nm">
+  <label for="ml">Email shown on the site</label><input id="ml" type="email">
+  <label for="wa">WhatsApp number (country code, digits only)</label><input id="wa" inputmode="numeric" placeholder="917988046713">
+  <label for="ig">Instagram link</label><input id="ig" placeholder="https://instagram.com/...">
+  <label for="yt">YouTube link</label><input id="yt" placeholder="https://youtube.com/...">
+  <label for="tg">Telegram link</label><input id="tg" placeholder="https://t.me/...">
+  <label for="tw">X (Twitter) link</label><input id="tw" placeholder="https://x.com/...">
+  <label for="ab">Founder message (shown on the About page)</label><textarea id="ab" rows="4"></textarea>
+  <label for="bn">Banner message (shown on top of every page)</label><textarea id="bn" rows="2"></textarea><p class="f">Leave empty to hide the banner.</p>
+  <br><button class="btn" id="sv" type="submit">Save</button></form>
+ <div class="msg" id="am" role="status"></div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient("https://prgbzkascygyzstsuore.supabase.co","sb_publishable_GiNeTcOMeQZp2k-UiKUQHw_GyfOrY_a");
+const $=id=>document.getElementById(id),msg=(id,t)=>{const m=$(id);m.textContent=t;m.style.display='block'};
+let photo=null,mail='';
+sb.auth.onAuthStateChange((e,s)=>{if(s){$('lg').classList.add('hide');$('ad').classList.remove('hide');load()}else{$('ad').classList.add('hide');$('lg').classList.remove('hide')}});
+$('gg').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+$('ef').onsubmit=async e=>{e.preventDefault();mail=$('em').value;const{error}=await sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:false}});
+ if(error)msg('lm',error.message);else{$('ef').classList.add('hide');$('cf').classList.remove('hide');msg('lm','If this email has an account, a code is on its way.')}};
+$('cf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.verifyOtp({email:mail,token:$('cd').value.trim(),type:'email'});if(error)msg('lm','That code did not work. Try again.')};
+$('out').onclick=e=>{e.preventDefault();sb.auth.signOut()};
+const F={name:'nm',email:'ml',whatsapp:'wa',instagram:'ig',youtube:'yt',telegram:'tg',twitter:'tw',banner:'bn',about:'ab'};
+async function load(){const{data}=await sb.from('site_settings').select('*').eq('id',1).maybeSingle();if(!data)return;
+ for(const k in F)$(F[k]).value=data[k]||'';photo=data.photo_url||null;if(photo){$('pv').src=photo;$('pv').classList.remove('hide')}}
+function sq(f,n=400){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const m=Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,n,n);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};i.onerror=no;i.src=u})}
+$('ph').onchange=async()=>{const f=$('ph').files[0];if(!f)return;msg('am','Uploading photo…');
+ try{const b=await sq(f),p='photo-'+Date.now()+'.jpg',{error}=await sb.storage.from('site').upload(p,b,{contentType:'image/jpeg'});
+  if(error)return msg('am','Photo not uploaded: '+error.message);photo=sb.storage.from('site').getPublicUrl(p).data.publicUrl;$('pv').src=photo;$('pv').classList.remove('hide');msg('am','Photo ready. Tap Save to publish it.')}catch(x){msg('am','That image could not be read.')}};
+$('sf').onsubmit=async e=>{e.preventDefault();const r={updated_at:new Date().toISOString(),photo_url:photo};for(const k in F)r[k]=$(F[k]).value.trim()||null;
+ for(const k of['instagram','youtube','telegram','twitter'])if(r[k]&&!/^https:\/\//.test(r[k]))return msg('am','Links must start with https://');
+ if(r.whatsapp&&!/^[0-9]{10,15}$/.test(r.whatsapp))return msg('am','WhatsApp number: digits only, with country code.');
+ $('sv').disabled=true;const{data,error}=await sb.from('site_settings').update(r).eq('id',1).select();$('sv').disabled=false;
+ msg('am',error?error.message:!data||!data.length?'Not saved. This login is not the admin account.':'Saved. The website will show it shortly.')};
+</script></body></html>
