@@ -65,7 +65,9 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
    <label for="wk">Are you working?</label><select id="wk"><option value="no">No</option><option value="yes">Yes</option></select>
    <div id="wt" class="row hide"><div><label for="ws">Work starts</label><input id="ws" type="time"></div><div><label for="we">Work ends</label><input id="we" type="time"></div></div>
    <label for="dh">Hours you can study each day</label><input id="dh" type="number" min="1" max="14" step="0.5">
-   <br><br><button class="btn" type="submit">Save profile</button></form><div class="msg" id="pm" role="status"></div></section>
+   <br><br><button class="btn" type="submit">Save profile</button></form><div class="msg" id="pm" role="status"></div>
+  <div class="card" style="margin-top:28px"><h3>Delete my account</h3><p class="fine">This removes your login, your profile and your history. It cannot be undone.</p>
+   <label for="dc">Type DELETE to confirm</label><input id="dc" autocomplete="off"><br><br><button class="btn" id="dl" style="background:#b3261e" type="button">Delete my account</button><div class="msg" id="dm" role="status"></div></div></section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9/dist/umd/supabase.js"></script>
@@ -99,6 +101,9 @@ $('orsd').onclick=async()=>{const{email,type}=pend;let x;
  msg('om',x.error?x.error.message:'A new code is on its way.')};
 $('lc').onclick=async e=>{e.preventDefault();if(!sb)return;if(!$('em').value)return msg('am','Enter your email first.');const{error}=await sb.auth.signInWithOtp({email:$('em').value,options:{shouldCreateUser:false}});error?msg('am',error.message):startOtp($('em').value,'email')};
 $('rf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$('np').value});msg('rm',error?error.message:'Password updated. You are logged in.');if(!error)setTimeout(()=>{rec=false;$('rec').classList.add('hide');boot()},1200)};
+$('dl').onclick=async()=>{if($('dc').value!=='DELETE')return msg('dm','Type DELETE in capital letters to confirm.');if(!confirm('Delete your account permanently?'))return;$('dl').disabled=true;
+ const{error}=await sb.rpc('delete_my_account');if(error){$('dl').disabled=false;return msg('dm',error.message)}
+ prof=null;try{await sb.auth.signOut()}catch(x){}alert('Your account has been deleted.');location.reload()};
 $('out').onclick=()=>sb.auth.signOut();
 if(sb)sb.auth.onAuthStateChange((ev,s)=>{user=s&&s.user;if(ev=='PASSWORD_RECOVERY'||rec){$('auth').classList.add('hide');$('otp').classList.add('hide');$('rec').classList.remove('hide');return}boot()});
 async function boot(){const on=!!user;$('auth').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);if(on)$('otp').classList.add('hide');$('out').classList.toggle('hide',!on);if(!on)return;
