@@ -19,7 +19,7 @@ header .w{display:flex;align-items:center;gap:20px;height:64px}
 header a.l{color:var(--mut);text-decoration:none;font-size:15px}
 .btn{display:inline-block;background:var(--pu);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px Figtree;cursor:pointer;text-decoration:none}
 .btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
-.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero{padding:72px 20px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(34px,5vw,54px)}.hero p{color:var(--mut);font-size:18px;max-width:46ch;margin:18px 0 26px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .pv{background:var(--navy);border-radius:20px;padding:22px;color:#e6e7ff}
@@ -41,6 +41,8 @@ input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radiu
 .msg{margin-top:16px;padding:12px;border-radius:10px;background:var(--pu2);font-size:14px;display:none}
 .hide{display:none}
 .legal{max-width:68ch;margin:48px auto;padding:0 20px}.legal h1{font-size:30px}.legal h2{font-size:18px;margin-top:22px}.ci .btn{margin-top:12px}
+header .lgb{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.slot{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.card2{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}.card2:empty{display:none}.r2{display:flex;gap:10px}.r2 input{flex:1}
 .ab{display:flex;flex-direction:column;align-items:center;gap:20px;margin:24px 0}.ab img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--pu2)}
 .ab-t{font:italic 400 20px/1.75 Lora,Georgia,'Times New Roman',serif;white-space:pre-line;text-align:center;margin:0;color:var(--ink)}.ab-t::before{content:"\201C"}.ab-t::after{content:"\201D"}
 .ab-n{font:500 17px/1.4 Lora,Georgia,serif;margin:0;text-align:center}.ab-n span{display:block;font-size:14px;color:var(--mut);font-style:italic}
@@ -49,67 +51,67 @@ input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radiu
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.g3{grid-template-columns:1fr}header a.l:not(.al){display:none}}
 </style></head><body>
-<header><div class="w"><a class="logo" href="#/">Sylla<b>map</b></a><a class="l" href="#how">How it works</a><a class="l" href="#faq">Questions</a><a class="l" href="#/about">About</a><a class="l" href="#/guides">Guides</a><a class="l" href="#/contact">Contact</a><a class="l al" href="app.html">Log in</a></div></header>
+<header><div class="w"><a class="logo" href="#/">Sylla<b>map</b></a><a class="l" href="#how" data-hi="यह कैसे काम करता है">How it works</a><a class="l" href="#faq" data-hi="प्रश्न">Questions</a><a class="l" href="#/about" data-hi="हमारे बारे में">About</a><a class="l" href="#/tools" data-hi="टूल्स">Tools</a><a class="l" href="#/guides" data-hi="गाइड">Guides</a><a class="l" href="#/contact" data-hi="संपर्क">Contact</a><button id="lg" type="button" class="lgb">हिंदी</button><a class="l al" href="app.html" data-hi="लॉग इन">Log in</a></div></header>
 <div id="bn" class="bn hide"></div>
 
 <div id="home">
 <div class="w hero">
  <div>
-  <h1>Study what past papers actually ask.</h1>
-  <p>Upload previous year question papers and your syllabus. Syllamap counts which topics come up, shows you the exact questions behind every count, and writes fresh practice questions for the gaps.</p>
-  <div class="cta"><a class="btn" href="app.html#signup">Create account</a><a class="btn o" href="#how">See how it works</a></div>
+  <h1 data-hi="वही पढ़ें, जो पिछले प्रश्नपत्रों में सच में पूछा गया।">Study what past papers actually ask.</h1>
+  <p data-hi="पिछले वर्षों के प्रश्नपत्र और अपना पाठ्यक्रम अपलोड करें। Syllamap गिनता है कि कौन-से टॉपिक कितनी बार आए, हर गिनती के पीछे के असली प्रश्न दिखाता है, और कमी वाले हिस्सों के लिए नए अभ्यास प्रश्न बनाता है।">Upload previous year question papers and your syllabus. Syllamap counts which topics come up, shows you the exact questions behind every count, and writes fresh practice questions for the gaps.</p>
+  <div class="cta"><a class="btn" href="app.html#signup" data-hi="खाता बनाएँ">Create account</a><a class="btn o" href="#how" data-hi="देखें यह कैसे काम करता है">See how it works</a></div>
  </div>
  <div class="pv" role="img" aria-label="Preview of a topic frequency screen using sample data">
-  <h3>Topic frequency</h3><small>Preview screen</small>
-  <div class="row"><span>Thermodynamics</span><span><i style="width:100%"></i></span><em>6 of 6 yrs</em></div>
-  <div class="row"><span>Calculus</span><span><i style="width:83%"></i></span><em>5 of 6 yrs</em></div>
-  <div class="row"><span>Genetics</span><span><i style="width:67%"></i></span><em>4 of 6 yrs</em></div>
-  <div class="row"><span>Optics</span><span><i style="width:33%"></i></span><em>2 of 6 yrs</em></div>
-  <div class="note">Sample data. This shows the layout, not real exam results.</div>
+  <h3 data-hi="टॉपिक की आवृत्ति">Topic frequency</h3><small data-hi="पूर्वावलोकन स्क्रीन">Preview screen</small>
+  <div class="row"><span>Thermodynamics</span><span><i style="width:100%"></i></span><em data-hi="6 में से 6 वर्ष">6 of 6 yrs</em></div>
+  <div class="row"><span>Calculus</span><span><i style="width:83%"></i></span><em data-hi="6 में से 5 वर्ष">5 of 6 yrs</em></div>
+  <div class="row"><span>Genetics</span><span><i style="width:67%"></i></span><em data-hi="6 में से 4 वर्ष">4 of 6 yrs</em></div>
+  <div class="row"><span>Optics</span><span><i style="width:33%"></i></span><em data-hi="6 में से 2 वर्ष">2 of 6 yrs</em></div>
+  <div class="note" data-hi="नमूना डेटा। यह केवल बनावट दिखाता है, असली परीक्षा के नतीजे नहीं।">Sample data. This shows the layout, not real exam results.</div>
  </div>
 </div>
 
-<section class="a" id="how"><div class="w"><h2>From old papers to a study plan</h2><p class="lead">Four steps, and you can check the evidence at every one.</p>
+<section class="a" id="how"><div class="w"><h2 data-hi="पुराने प्रश्नपत्रों से पढ़ाई की योजना तक">From old papers to a study plan</h2><p class="lead" data-hi="चार चरण, और हर चरण पर आप सबूत खुद जाँच सकते हैं।">Four steps, and you can check the evidence at every one.</p>
  <div class="g3" style="grid-template-columns:repeat(2,1fr)">
-  <div class="step"><span>1</span><div><h3>Upload</h3><p>Add question papers and the syllabus as PDFs. Scanned pages are read with OCR, and unreadable pages are flagged, not skipped.</p></div></div>
-  <div class="step"><span>2</span><div><h3>Sort</h3><p>Each question is placed under a subject, chapter and topic, with its marks and difficulty. You can correct any mistake.</p></div></div>
-  <div class="step"><span>3</span><div><h3>See the pattern</h3><p>Topics are ranked by how often and how recently they were asked. Every ranking links to the original questions and years.</p></div></div>
-  <div class="step"><span>4</span><div><h3>Practise</h3><p>Get new questions based on the patterns, a mock paper with answers and explanations, and a daily target.</p></div></div>
+  <div class="step"><span>1</span><div><h3 data-hi="अपलोड">Upload</h3><p data-hi="प्रश्नपत्र और पाठ्यक्रम PDF के रूप में जोड़ें। स्कैन किए पन्ने OCR से पढ़े जाते हैं, और जो पन्ने पढ़े नहीं जा सकते उन्हें छोड़ा नहीं जाता, बताया जाता है।">Add question papers and the syllabus as PDFs. Scanned pages are read with OCR, and unreadable pages are flagged, not skipped.</p></div></div>
+  <div class="step"><span>2</span><div><h3 data-hi="छाँटना">Sort</h3><p data-hi="हर प्रश्न को विषय, अध्याय और टॉपिक के अंतर्गत रखा जाता है, अंकों और कठिनाई के साथ। कोई गलती हो तो आप सुधार सकते हैं।">Each question is placed under a subject, chapter and topic, with its marks and difficulty. You can correct any mistake.</p></div></div>
+  <div class="step"><span>3</span><div><h3 data-hi="पैटर्न देखें">See the pattern</h3><p data-hi="टॉपिक को इस आधार पर क्रम दिया जाता है कि वे कितनी बार और कब पूछे गए। हर क्रम असली प्रश्नों और वर्षों से जुड़ा होता है।">Topics are ranked by how often and how recently they were asked. Every ranking links to the original questions and years.</p></div></div>
+  <div class="step"><span>4</span><div><h3 data-hi="अभ्यास">Practise</h3><p data-hi="पैटर्न पर आधारित नए प्रश्न, उत्तर और व्याख्या के साथ मॉक पेपर, और रोज़ का लक्ष्य पाएँ।">Get new questions based on the patterns, a mock paper with answers and explanations, and a daily target.</p></div></div>
  </div></div></section>
 
-<section id="features"><div class="w"><h2>What you get</h2><p class="lead">Built for any exam you can upload papers for.</p>
+<section id="features"><div class="w"><h2 data-hi="आपको क्या मिलेगा">What you get</h2><p class="lead" data-hi="हर उस परीक्षा के लिए, जिसके प्रश्नपत्र आप अपलोड कर सकें।">Built for any exam you can upload papers for.</p>
  <div class="g3">
-  <div class="c"><h3>Subject and topic analysis</h3><p>Questions per year, repeated chapters and rising or falling topics.</p></div>
-  <div class="c"><h3>Difficulty breakdown</h3><p>Easy to very difficult, compared across years.</p></div>
-  <div class="c"><h3>Evidence for every ranking</h3><p>Priority comes from counted history you can inspect, not a hidden score.</p></div>
-  <div class="c"><h3>Practice questions</h3><p>New questions within your syllabus, clearly marked as AI-written.</p></div>
-  <div class="c"><h3>Mock tests</h3><p>Timed tests with instant results and explanations.</p></div>
-  <div class="c"><h3>PDF reports</h3><p>Download analyses and practice papers to print.</p></div>
+  <div class="c"><h3 data-hi="विषय और टॉपिक विश्लेषण">Subject and topic analysis</h3><p data-hi="हर साल के प्रश्न, दोहराए गए अध्याय, और बढ़ते या घटते टॉपिक।">Questions per year, repeated chapters and rising or falling topics.</p></div>
+  <div class="c"><h3 data-hi="कठिनाई का विभाजन">Difficulty breakdown</h3><p data-hi="आसान से बहुत कठिन तक, वर्षों की तुलना के साथ।">Easy to very difficult, compared across years.</p></div>
+  <div class="c"><h3 data-hi="हर क्रम का सबूत">Evidence for every ranking</h3><p data-hi="प्राथमिकता गिने हुए इतिहास से आती है जिसे आप जाँच सकते हैं, किसी छिपे स्कोर से नहीं।">Priority comes from counted history you can inspect, not a hidden score.</p></div>
+  <div class="c"><h3 data-hi="अभ्यास प्रश्न">Practice questions</h3><p data-hi="आपके पाठ्यक्रम के भीतर नए प्रश्न, जिन पर साफ़ लिखा होता है कि वे AI ने बनाए हैं।">New questions within your syllabus, clearly marked as AI-written.</p></div>
+  <div class="c"><h3 data-hi="मॉक टेस्ट">Mock tests</h3><p data-hi="समय-सीमा वाले टेस्ट, तुरंत नतीजे और व्याख्या के साथ।">Timed tests with instant results and explanations.</p></div>
+  <div class="c"><h3 data-hi="PDF रिपोर्ट">PDF reports</h3><p data-hi="विश्लेषण और अभ्यास पेपर डाउनलोड करके प्रिंट करें।">Download analyses and practice papers to print.</p></div>
  </div></div></section>
 
-<section class="a"><div class="w"><h2>An honest note on predictions</h2>
- <div class="honest"><p>Syllamap shows what is statistically likely based on the papers you upload. It cannot know what a future paper will contain, and no tool can. If you upload too few papers to see a pattern, Syllamap says so instead of guessing.</p></div></div></section>
+<section class="a"><div class="w"><h2 data-hi="अनुमानों पर एक ईमानदार बात">An honest note on predictions</h2>
+ <div class="honest"><p data-hi="Syllamap आपके अपलोड किए प्रश्नपत्रों के आधार पर बताता है कि आँकड़ों के हिसाब से क्या संभव है। आने वाले प्रश्नपत्र में क्या होगा, यह वह नहीं जान सकता, और कोई भी टूल नहीं जान सकता। अगर पैटर्न देखने लायक पर्याप्त प्रश्नपत्र अपलोड नहीं हुए, तो Syllamap अंदाज़ा लगाने के बजाय यह बता देता है।">Syllamap shows what is statistically likely based on the papers you upload. It cannot know what a future paper will contain, and no tool can. If you upload too few papers to see a pattern, Syllamap says so instead of guessing.</p></div></div></section>
 
-<section id="faq"><div class="w"><h2>Questions</h2>
- <details><summary>Is Syllamap available yet?</summary><p>Partly. You can create an account now and use the study planner and countdown. The paper analysis is still being built.</p></details>
- <details><summary>Which exams does it work with?</summary><p>Any exam where you have previous papers as PDFs and a syllabus.</p></details>
- <details><summary>Will it make up old questions?</summary><p>No. Historical questions come only from your uploads and always show their source year. Generated questions are labelled.</p></details>
- <details><summary>What happens to my email?</summary><p>We use it to run your account and to send messages such as email confirmation and password reset. You can ask us to delete it any time. See the <a href="#/privacy">privacy page</a>.</p></details>
- <details><summary>What does it cost?</summary><p>Pricing is not decided yet.</p></details>
+<section id="faq"><div class="w"><h2 data-hi="प्रश्न">Questions</h2>
+ <details><summary data-hi="क्या Syllamap अभी उपलब्ध है?">Is Syllamap available yet?</summary><p data-hi="आंशिक रूप से। आप अभी खाता बनाकर स्टडी प्लानर और काउंटडाउन इस्तेमाल कर सकते हैं। प्रश्नपत्र विश्लेषण अभी बन रहा है।">Partly. You can create an account now and use the study planner and countdown. The paper analysis is still being built.</p></details>
+ <details><summary data-hi="यह किन परीक्षाओं के लिए काम करता है?">Which exams does it work with?</summary><p data-hi="किसी भी परीक्षा के लिए, जिसके पिछले प्रश्नपत्र आपके पास PDF में हों और पाठ्यक्रम भी हो।">Any exam where you have previous papers as PDFs and a syllabus.</p></details>
+ <details><summary data-hi="क्या यह पुराने प्रश्न गढ़ देगा?">Will it make up old questions?</summary><p data-hi="नहीं। पुराने प्रश्न केवल आपके अपलोड से आते हैं और उनके साथ स्रोत वर्ष हमेशा दिखता है। बनाए गए प्रश्नों पर साफ़ लेबल होता है।">No. Historical questions come only from your uploads and always show their source year. Generated questions are labelled.</p></details>
+ <details><summary data-hi="मेरे ईमेल का क्या होता है?">What happens to my email?</summary><p data-hi="हम इसका इस्तेमाल आपका खाता चलाने और ईमेल पुष्टि व पासवर्ड रीसेट जैसे संदेश भेजने के लिए करते हैं। आप कभी भी इसे हटाने को कह सकते हैं। देखें &lt;a href=&quot;#/privacy&quot;&gt;गोपनीयता पेज&lt;/a&gt;।">We use it to run your account and to send messages such as email confirmation and password reset. You can ask us to delete it any time. See the <a href="#/privacy">privacy page</a>.</p></details>
+ <details><summary data-hi="इसकी कीमत क्या है?">What does it cost?</summary><p data-hi="कीमत अभी तय नहीं हुई है।">Pricing is not decided yet.</p></details>
 </div></section>
 </div>
 
 
-<div id="about" class="legal aboutp hide"><h1>Meet the Founder</h1><div id="ab" class="ab"></div><p><a href="#/contact">Contact us</a></p></div>
+<div id="about" class="legal aboutp hide"><h1 data-hi="संस्थापक से मिलिए">Meet the Founder</h1><div id="ab" class="ab"></div><p><a href="#/contact" data-hi="हमसे संपर्क करें">Contact us</a></p></div>
 
-<div id="privacy" class="legal hide"><h1>Privacy</h1><p class="fine">Last updated: November 2026</p>
+<div id="privacy" class="legal hide"><h1 data-hi="गोपनीयता">Privacy</h1><p class="fine">Last updated: November 2026</p>
 <h2>What we collect</h2><p>If you use the contact form we receive your name, email and message. If you create an account we also store your name, email, mobile number and the profile details you choose to give: your exam, when you started preparing, how you study, your target year, your study hours and your work timings. The mobile number is not verified. If you sign in with Google, Google shares your name and email with us.</p>
 <h2>How we use it</h2><p>We use your email to run your account and send account messages such as confirmation and password reset, and your message to reply to you. We do not sell your information.</p>
 <h2>Who handles it</h2><p>Form entries are sent to us through the Web3Forms service, and account data is stored with Supabase. If you message us on WhatsApp, that chat is handled by WhatsApp under its own policy. This site is hosted on GitHub Pages and loads fonts from Google Fonts, so those services may see your IP address when you visit.</p>
 <h2>Cookies and tracking</h2><p>We do not currently run ads or tracking cookies. If that changes, we will update this page.</p>
 <h2>Your choices</h2><p>You can delete your account from the Profile tab after logging in. You can also send a request through the <a href="#/contact">contact form</a>.</p></div>
 
-<div id="guides" class="legal hide"><h1>Guides</h1><p class="fine">Short, practical reads for exam preparation.</p>
+<div id="guides" class="legal hide"><h1 data-hi="गाइड">Guides</h1><p class="fine">Short, practical reads for exam preparation.</p>
 <details open><summary>How to use past papers to plan your study</summary>
 <p>1. Collect as many previous papers as you can find, and the official syllabus.</p>
 <p>2. Put every question under a subject, chapter and topic.</p>
@@ -126,7 +128,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <p>5. Look at your plan every Sunday and change it based on what really happened.</p>
 <p>The <a href="app.html">planner in your account</a> builds a daily timetable from your study hours and work timings.</p></details></div>
 
-<div id="terms" class="legal hide"><h1>Terms</h1><p class="fine">Last updated: December 2026</p>
+<div id="tools" class="legal hide"><h1 data-hi="स्टडी टूल्स">Study tools</h1><p class="fine" data-hi="झटपट कैलकुलेटर। कुछ भी सेव नहीं होता।">Quick calculators. Nothing is saved.</p>
+<h2 data-hi="परीक्षा काउंटडाउन और रोज़ का लक्ष्य">Exam countdown and daily target</h2>
+<label for="td" data-hi="परीक्षा की तारीख">Exam date</label><input id="td" type="date">
+<label for="th" data-hi="आप रोज़ कितने घंटे पढ़ सकते हैं">Hours you can study each day</label><input id="th" type="number" min="1" max="14" step="0.5">
+<label for="tn" data-hi="बचे हुए टॉपिक या अध्याय">Topics or chapters left</label><input id="tn" type="number" min="1">
+<div id="tr" class="card2" role="status"></div>
+<h2 data-hi="रोज़ की समय-सारणी">Daily timetable</h2>
+<label for="ts" data-hi="विषय (कॉमा से अलग करें)">Subjects (separate with commas)</label><input id="ts" placeholder="e.g. Polity, History, Geography" data-hi-ph="जैसे: राजव्यवस्था, इतिहास, भूगोल">
+<label data-hi="काम या क्लास का समय (वैकल्पिक)">Work or class timings (optional)</label><div class="r2"><input id="ws" type="time" aria-label="Starts"><input id="we" type="time" aria-label="Ends"></div>
+<p class="fine" data-hi="ऊपर दिए पढ़ाई के घंटे इस्तेमाल होते हैं। अगर आप दिन भर खाली हैं तो समय खाली छोड़ें।">Uses the study hours above. Leave the timings empty if you are free all day.</p>
+<button class="btn" id="mk" type="button" data-hi="समय-सारणी बनाएँ">Make timetable</button><div id="tb" class="card2 hide"></div>
+<p class="fine" data-hi="इन्हें अपनी प्रोफ़ाइल में सेव करना चाहते हैं? &lt;a href=&quot;app.html#signup&quot;&gt;खाता बनाएँ&lt;/a&gt;।">Want these saved to your profile? <a href="app.html#signup">Create an account</a>.</p></div>
+
+<div id="terms" class="legal hide"><h1 data-hi="शर्तें">Terms</h1><p class="fine">Last updated: December 2026</p>
 <h2>Early stage</h2><p>Syllamap is still being built. The site and what it describes may change, and some features may not be available yet.</p>
 <h2>Analysis and predictions are not actual papers</h2>
 <p>This is not an actual question paper. It is an analysis based on the syllabus and question papers you uploaded. It shows likelihood, not certainty, and its quality depends on what you uploaded. Please do not rely on it as your only way to prepare.</p>
@@ -140,19 +155,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <h2>Changes</h2><p>We may update these terms. The date above shows the latest version.</p></div>
 
 
-<div id="contact" class="auth hide"><h1>Contact us</h1><p>Questions, feedback or ideas? Send a message and we will reply by email.</p>
+<div id="contact" class="auth hide"><h1 data-hi="हमसे संपर्क करें">Contact us</h1><p data-hi="सवाल, सुझाव या कोई विचार? संदेश भेजें, हम ईमेल से जवाब देंगे।">Questions, feedback or ideas? Send a message and we will reply by email.</p>
  <div id="ci" class="ci"></div>
- <form id="ct"><label for="n3">Name</label><input id="n3" type="text" required autocomplete="name"><label for="e3">Email</label><input id="e3" type="email" required autocomplete="email"><label for="t3">Message</label><textarea id="t3" rows="5" required></textarea><input type="checkbox" id="b3" tabindex="-1" autocomplete="off" style="display:none"><p class="fine">We use your details only to reply. See the <a href="#/privacy">privacy page</a>.</p><button class="btn" type="submit">Send message</button></form><div class="msg" role="status" id="m3"></div></div>
+ <form id="ct"><label for="n3" data-hi="नाम">Name</label><input id="n3" type="text" required autocomplete="name"><label for="e3" data-hi="ईमेल">Email</label><input id="e3" type="email" required autocomplete="email"><label for="t3" data-hi="संदेश">Message</label><textarea id="t3" rows="5" required></textarea><input type="checkbox" id="b3" tabindex="-1" autocomplete="off" style="display:none"><p class="fine" data-hi="हम आपकी जानकारी का इस्तेमाल सिर्फ़ जवाब देने के लिए करते हैं। देखें &lt;a href=&quot;#/privacy&quot;&gt;गोपनीयता पेज&lt;/a&gt;।">We use your details only to reply. See the <a href="#/privacy">privacy page</a>.</p><button class="btn" type="submit" data-hi="संदेश भेजें">Send message</button></form><div class="msg" role="status" id="m3"></div></div>
 
-<footer><div class="w"><span>© Syllamap. Predictions show likelihood, not certainty.</span><span><a href="app.html">Log in</a> · <a href="#/about">About</a> · <a href="#/guides">Guides</a> · <a href="#/contact">Contact</a> · <a href="#/privacy">Privacy</a> · <a href="#/terms">Terms</a></span></div></footer>
+<footer><div class="w"><span data-hi="© Syllamap. अनुमान संभावना बताते हैं, निश्चितता नहीं।">© Syllamap. Predictions show likelihood, not certainty.</span><span><a href="app.html" data-hi="लॉग इन">Log in</a> · <a href="#/about" data-hi="हमारे बारे में">About</a> · <a href="#/tools" data-hi="टूल्स">Tools</a> · <a href="#/guides" data-hi="गाइड">Guides</a> · <a href="#/contact" data-hi="संपर्क">Contact</a> · <a href="#/privacy" data-hi="गोपनीयता">Privacy</a> · <a href="#/terms" data-hi="शर्तें">Terms</a></span></div></footer>
 <script>
 // Web3Forms access key (public by design). Form entries go to the email it was created with.
 const ACCESS_KEY="b4b3dd26-73f6-456e-b214-2493319e096a";
 // Fill these in to show them on the Contact page. whatsapp = country code + number, digits only (a button opens a WhatsApp chat; the number is not shown as text). Leave a line empty to hide it. Put your photo in the repo as photo.jpg.
 const CONTACT={name:"Shubham Kumar",whatsapp:"917988046713",email:"hellosyllamap.help@gmail.com",photo:"photo.jpg",about:"Most students prepare hard without ever counting what past papers keep repeating. I started Syllamap to change that. My goal is simple: help you study what exams actually ask, with a clear plan to follow. Today you can build a daily study timetable, track your exam countdown and read our guides. Paper analysis is the next step, and I am building it with your feedback. Tell me what you need."};
 const $=id=>document.getElementById(id);
-const v={home:$('home'),contact:$('contact'),privacy:$('privacy'),terms:$('terms'),about:$('about'),guides:$('guides')};
-function route(){const h=location.hash;const k={'#/contact':'contact','#/privacy':'privacy','#/terms':'terms','#/about':'about','#/guides':'guides'}[h]||'home';
+const T=(a,b)=>window.hi&&window.hi()?b:a;
+const v={home:$('home'),contact:$('contact'),privacy:$('privacy'),terms:$('terms'),tools:$('tools'),about:$('about'),guides:$('guides')};
+function route(){const h=location.hash;const k={'#/contact':'contact','#/privacy':'privacy','#/terms':'terms','#/tools':'tools','#/about':'about','#/guides':'guides'}[h]||'home';
  for(const n in v)v[n].classList.toggle('hide',n!==k);if(k==='home'&&h.length>2&&!h.startsWith('#/')){const t=document.querySelector(h);t&&t.scrollIntoView()}else window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 const SB_URL="https://prgbzkascygyzstsuore.supabase.co",SB_KEY="sb_publishable_GiNeTcOMeQZp2k-UiKUQHw_GyfOrY_a";
@@ -160,7 +176,7 @@ const SOC=[['instagram','Instagram'],['youtube','YouTube'],['telegram','Telegram
 function renderContact(){const c=CONTACT,b=$('ci');b.textContent='';
  const d=document.createElement('div');
  if(c.email){const p=document.createElement('p'),a=document.createElement('a');a.href='mailto:'+c.email;a.textContent=c.email;p.appendChild(a);d.appendChild(p)}
- if(c.whatsapp){const a=document.createElement('a');a.className='btn';a.href='https://wa.me/'+c.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent('Hi Syllamap, I need help with ');a.target='_blank';a.rel='noopener';a.textContent='Chat on WhatsApp';d.appendChild(a)}
+ if(c.whatsapp){const a=document.createElement('a');a.className='btn';a.href='https://wa.me/'+c.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent('Hi Syllamap, I need help with ');a.target='_blank';a.rel='noopener';a.textContent=T('Chat on WhatsApp','WhatsApp पर चैट करें');d.appendChild(a)}
  const ls=SOC.filter(([k])=>/^https:\/\//.test(c[k]||''));
  if(ls.length){const p=document.createElement('p');ls.forEach(([k,n],i)=>{if(i)p.append(' · ');const a=document.createElement('a');a.href=c[k];a.target='_blank';a.rel='noopener';a.textContent=n;p.appendChild(a)});d.appendChild(p)}
  if(d.children.length)b.appendChild(d)}
@@ -174,10 +190,33 @@ fetch(SB_URL+'/rest/v1/site_settings?id=eq.1&select=*',{headers:{apikey:SB_KEY}}
  if(t.banner){$('bn').textContent=t.banner;$('bn').classList.remove('hide')}}).catch(()=>{});
 function show(id,t){const m=$(id);m.textContent=t;m.style.display='block'}
 async function send(data,id,ok,form){
- if(!ACCESS_KEY){show(id,'This form is not connected yet, so nothing was sent. Please check back soon.');return}
+ if(!ACCESS_KEY){show(id,T('This form is not connected yet, so nothing was sent. Please check back soon.','यह फ़ॉर्म अभी जुड़ा नहीं है, इसलिए कुछ भेजा नहीं गया। कृपया बाद में देखें।'));return}
  const b=form.querySelector('button');b.disabled=true;
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ACCESS_KEY,...data})});
-  const j=await r.json();if(j.success)form.reset();show(id,j.success?ok:'Something went wrong. Please try again.')}catch(x){show(id,'Could not reach the server. Please try again.')}
+  const j=await r.json();if(j.success)form.reset();show(id,j.success?ok:T('Something went wrong. Please try again.','कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।'))}catch(x){show(id,T('Could not reach the server. Please try again.','सर्वर तक नहीं पहुँच सके। कृपया फिर कोशिश करें।'))}
  b.disabled=false}
-$('ct').onsubmit=e=>{e.preventDefault();send({subject:'Syllamap contact message',name:$('n3').value,email:$('e3').value,message:$('t3').value,botcheck:$('b3').checked},'m3','Message sent. We will reply by email.',e.target)};
+$('ct').onsubmit=e=>{e.preventDefault();send({subject:'Syllamap contact message',name:$('n3').value,email:$('e3').value,message:$('t3').value,botcheck:$('b3').checked},'m3',T('Message sent. We will reply by email.','संदेश भेज दिया गया। हम ईमेल से जवाब देंगे।'),e.target)};
+
+(()=>{const g=id=>document.getElementById(id);
+ function calc(){const o=g('tr'),v=g('td').value;o.textContent='';if(!v)return;
+  const d=Math.ceil((new Date(v+'T00:00:00')-new Date())/864e5),h=+g('th').value,n=+g('tn').value;
+  if(d<0){o.textContent=T('That date has passed.','यह तारीख बीत चुकी है।');return}
+  const l=[T(d+' days left',d+' दिन बचे')];if(h>0){l.push(T('About '+Math.round(d*h)+' study hours left','लगभग '+Math.round(d*h)+' घंटे पढ़ाई बाकी'));if(n>0&&d>0){l.push(T((d*h/n).toFixed(1)+' hours per topic','हर टॉपिक के लिए '+(d*h/n).toFixed(1)+' घंटे'));l.push(T('Cover '+(n/d).toFixed(2)+' topics a day to finish them all','सभी पूरे करने के लिए रोज़ '+(n/d).toFixed(2)+' टॉपिक पूरे करें'))}}
+  l.forEach((t,i)=>{const p=document.createElement(i?'p':'h3');p.textContent=t;p.style.margin='4px 0';o.appendChild(p)})}
+ ['td','th','tn'].forEach(i=>g(i).addEventListener('input',calc));
+ g('mk').onclick=()=>{const H=+g('th').value,subs=g('ts').value.split(',').map(s=>s.trim()).filter(Boolean),box=g('tb');box.classList.remove('hide');box.textContent='';
+  if(!H||!subs.length){box.textContent=T('Enter your daily study hours above and at least one subject.','ऊपर रोज़ के पढ़ाई के घंटे और कम से कम एक विषय भरें।');return}
+  const t=s=>{const[a,b]=s.split(':');return+a+b/60},f=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round(h%1*60)).padStart(2,'0');
+  const ws=g('ws').value,we=g('we').value,win=ws&&we?[[6,t(ws)-1],[t(we)+1,22]]:[[6,22]];let left=H,i=0;
+  for(const[a,b]of win){let x=a;while(left>0&&x+.5<=b){const e=Math.min(x+1,b,x+left),r=document.createElement('div');r.className='slot';const s1=document.createElement('span');s1.textContent=f(x)+' – '+f(e);const s2=document.createElement('b');s2.textContent=subs[i++%subs.length];r.append(s1,s2);box.appendChild(r);left-=e-x;x=e}}
+  const n=document.createElement('p');n.className='fine';n.textContent=left>0?T('Only '+(H-left).toFixed(1)+' of your '+H+' hours fit around your timings.','आपके '+H+' घंटों में से सिर्फ़ '+(H-left).toFixed(1)+' घंटे आपके समय के बीच फिट होते हैं।'):T('Take a short break between blocks.','हर ब्लॉक के बीच थोड़ा आराम करें।');box.appendChild(n)}})();
+
+(()=>{let l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+ window.hi=()=>l==='hi';
+ function apply(){document.documentElement.lang=l;
+  document.querySelectorAll('[data-hi]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=l==='hi'?e.dataset.hi:e.dataset.en});
+  document.querySelectorAll('[data-hi-ph]').forEach(e=>{if(e.dataset.enph===undefined)e.dataset.enph=e.placeholder;e.placeholder=l==='hi'?e.dataset.hiPh:e.dataset.enph});
+  document.getElementById('lg').textContent=l==='hi'?'English':'हिंदी';renderContact();renderAbout()}
+ document.getElementById('lg').onclick=()=>{l=l==='hi'?'en':'hi';try{localStorage.setItem('lang',l)}catch(e){}apply()};
+ apply()})();
 </script></body></html>
