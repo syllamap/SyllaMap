@@ -4,11 +4,11 @@
 <title>Syllamap – Study what past papers actually ask</title>
 <meta name="description" content="Upload previous year question papers and your syllabus. Syllamap shows which topics are asked most, with the evidence, and builds practice questions.">
 <link rel="canonical" href="https://syllamap.github.io/SyllaMap/"><meta name="theme-color" content="#14194d"><meta property="og:type" content="website"><meta property="og:title" content="Syllamap – Study what past papers actually ask"><meta property="og:description" content="Upload past papers and your syllabus. See which topics are asked most, with the evidence."><meta property="og:image" content="https://syllamap.github.io/SyllaMap/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://syllamap.github.io/SyllaMap/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314194d'/><path d='M8 22 L14 12 L18 18 L24 8' stroke='%23a99cec' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238a7cf5%22/%3E%3Cstop offset=%221%22 stop-color=%22%233a2d9c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22256%22 height=%22256%22 rx=%2258%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M176 72C128 44 70 74 92 112c20 34 78 20 74 62-4 40-62 44-84 18%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%22176%22 cy=%2272%22 r=%2217%22 fill=%22%23ff7a45%22 stroke=%22%23fff%22 stroke-width=%228%22/%3E%3Ccircle cx=%2282%22 cy=%22192%22 r=%2212%22 fill=%22none%22 stroke=%22%23ffd166%22 stroke-width=%228%22/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--alt:#f5f6fb;--ink:#14163a;--mut:#565a80;--line:#e3e5f1;--navy:#14194d;--pu:#6d5bd0;--pu2:#ece9fb}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0f26;--alt:#12153a;--ink:#eceefb;--mut:#a3a7cc;--line:#262a5a;--navy:#0a0c20;--pu:#9a8cf0;--pu2:#25235a;color-scheme:dark}}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
 h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.15;margin:0;letter-spacing:-.015em}
@@ -50,27 +50,109 @@ header .lgb{background:none;border:1px solid var(--line);color:var(--ink);border
 .bn{background:var(--pu2);color:var(--ink);text-align:center;padding:10px 20px;font-size:14px}.ci{display:flex;gap:16px;align-items:center;margin:16px 0}.ci img{width:84px;height:84px;border-radius:50%;object-fit:cover}.ci p{margin:2px 0}.fine{font-size:13px;color:var(--mut);margin:10px 0}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.g3{grid-template-columns:1fr}header a.l:not(.al){display:none}}
+
+:root{--or:#ff7a45;--g1:#d9f5e5;--g2:#e6e3ff;--g3:#fff3c4;--g4:#d6f2fd;--hb1:#efeaff;--hb2:#ffe9dc;--hb3:#dff3ff}
+
+.logo{display:flex;align-items:center;gap:8px}.logo svg{flex:none}
+.herobg{background:linear-gradient(135deg,var(--hb1),var(--hb2) 55%,var(--hb3));overflow:hidden}
+.hero h1{background:linear-gradient(90deg,var(--ink),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:linear-gradient(135deg,#7b6cf0,#5a49d8);box-shadow:0 8px 20px rgba(90,73,216,.3);border-radius:12px}.btn.o{background:var(--bg);box-shadow:none}
+.vis{position:relative;padding:18px 0}
+.pv{background:linear-gradient(160deg,#6a5be0,#2f2590);box-shadow:0 24px 50px rgba(77,60,200,.35);transform:rotate(-1.5deg)}
+.pv .row:nth-of-type(1) i{background:#ff7a45}.pv .row:nth-of-type(2) i{background:#5eead4}.pv .row:nth-of-type(3) i{background:#ffd166}.pv .row:nth-of-type(4) i{background:#ff8fab}
+.chip{position:absolute;background:#fff;color:#14163a;border-radius:99px;padding:8px 14px;font-weight:600;font-size:13px;box-shadow:0 10px 26px rgba(20,25,77,.2);white-space:nowrap}
+.ch1{top:0;right:8px}.ch2{bottom:64px;left:-4px}.ch3{bottom:0;right:22px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:28px 20px 8px}
+.tile{border-radius:18px;padding:18px;text-align:center}.tile b{display:block;font:700 22px 'Bricolage Grotesque',sans-serif;color:var(--ink)}.tile span{font-size:14px;color:var(--mut)}
+.t1{background:var(--g1)}.t2{background:var(--g2)}.t3{background:var(--g3)}.t4{background:var(--g4)}
+.c{border:0;border-radius:20px}.c::before{display:block;font-size:30px;margin-bottom:8px}
+.c:nth-child(1){background:var(--g1)}.c:nth-child(2){background:var(--g2)}.c:nth-child(3){background:var(--g3)}.c:nth-child(4){background:var(--g4)}.c:nth-child(5){background:var(--g2)}.c:nth-child(6){background:var(--g1)}
+.c:nth-child(1)::before{content:"📊"}.c:nth-child(2)::before{content:"📈"}.c:nth-child(3)::before{content:"🔎"}.c:nth-child(4)::before{content:"✍️"}.c:nth-child(5)::before{content:"⏱️"}.c:nth-child(6)::before{content:"📄"}
+.step:nth-child(1) span{background:#ff7a45;color:#fff}.step:nth-child(2) span{background:#0d9488;color:#fff}.step:nth-child(3) span{background:#6d5bd0;color:#fff}.step:nth-child(4) span{background:#db2777;color:#fff}
+.honest{border-left:4px solid var(--or);background:var(--g3);padding:16px 20px;border-radius:0 14px 14px 0}
+section.a{background:linear-gradient(180deg,var(--alt),var(--bg))}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}.ch2{left:2px}}
+.vis{padding:18px 0 34px}.ch2{bottom:4px;left:12px}.ch3{bottom:4px;right:18px}@media(max-width:820px){.ch2{display:none}}
+@media(max-width:820px){.g3{grid-template-columns:1fr!important}}
+
+:root{--bg:#fff;--ink:#14122b;--mut:#5d5a73;--line:#eee9e2;--alt:#fff6ec;--pu:#6d5bd0;--pu2:#efeaff;--or:#ff6b35;--g1:#d9f5e5;--g2:#e6e3ff;--g3:#fff0b8;--g4:#d6f2fd;color-scheme:light}
+.herobg{background:linear-gradient(180deg,#fff3e6,#fff 92%)}
+.hero h1{background:none;-webkit-text-fill-color:initial;color:var(--ink);font-weight:700;font-size:clamp(38px,6vw,66px);line-height:1.05}
+.btn{background:var(--or);box-shadow:0 10px 24px rgba(255,107,53,.35);border-radius:12px;color:#fff}.btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.vis{min-height:450px;padding:0}.hp{position:absolute;right:0;bottom:0;height:430px;width:auto;z-index:2}
+.bl{position:absolute;border-radius:50%;z-index:0}.b1{width:370px;height:370px;background:#ffc23d;right:14px;bottom:8px}.b2{width:96px;height:96px;background:#ff8fab;left:36px;top:16px}.b3{width:64px;height:64px;background:#6d5bd0;right:2px;top:36px}
+.pv{position:absolute;left:0;bottom:22px;width:236px;z-index:3;background:#fff;color:var(--ink);transform:none;box-shadow:0 16px 40px rgba(20,18,43,.2);padding:14px;border-radius:16px}
+.pv h3{color:var(--ink);font-size:15px}.pv small{color:var(--mut)}.pv .row{grid-template-columns:76px 1fr 52px;gap:8px;margin:8px 0;font-size:11px}.pv .row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv .row em{color:var(--mut);font-size:11px}.pv .note{color:var(--mut);border-top:1px solid var(--line);font-size:11px}
+.chip{z-index:4}.ch1{top:24px;right:4px;bottom:auto}.ch2{top:110px;left:-6px;bottom:auto}.ch3{bottom:10px;right:10px}
+.tile{padding:24px 16px}.tile b{font-size:26px}
+.fs{padding:34px 0 8px}.fsw{display:flex;gap:22px;align-items:center;background:var(--g3);border-radius:24px;padding:22px 26px}.fsw img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:4px solid #fff}
+.fq{font:italic 400 20px/1.55 Lora,Georgia,serif;margin:0 0 8px;color:var(--ink)}.fsn{margin:0;color:var(--mut);font-size:14px}.fsn b{color:var(--ink)}
+section.a{background:var(--alt)}.honest{background:var(--g3)}
+@media(max-width:820px){.vis{min-height:0;display:flex;flex-direction:column;align-items:center;padding-top:6px}.hp{position:relative;height:330px;right:auto;z-index:2}.b1{width:290px;height:290px;left:50%;right:auto;transform:translateX(-50%);bottom:auto;top:36px}.b2{left:4px;top:6px}.b3{right:4px;top:30px}.pv{position:relative;left:auto;bottom:auto;width:92%;margin-top:-34px}.ch1{top:6px;right:0}.ch3{display:none}.fsw{flex-direction:column;text-align:center}}
+
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}.js .rv.in{opacity:1;transform:none}
+.herobg{position:relative;padding-bottom:58px}.slides{display:grid}.slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(46px) scale(.98);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s}.slide.on{opacity:1;visibility:visible;transform:none}
+.hero .hh{font:700 clamp(34px,5vw,58px)/1.06 'Bricolage Grotesque',sans-serif;color:var(--ink);margin:0}
+.sc{position:relative;display:flex;align-items:center;justify-content:center}.ill{width:100%;max-width:470px;height:auto}
+.fl{animation:fl 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.f2{animation-delay:-1.4s}.f3{animation-delay:-2.6s}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.sb{position:absolute;top:44%;width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 20px rgba(20,18,43,.18);font-size:26px;line-height:1;cursor:pointer;z-index:6;transition:transform .15s}.sb:hover{transform:scale(1.12)}.prev{left:12px}.next{right:12px}
+.dots{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:8px;z-index:6}.dots button{width:10px;height:10px;border-radius:99px;border:0;background:#e0d6c8;cursor:pointer;transition:width .3s,background .3s}.dots button.on{width:30px;background:var(--or)}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:46px}
+.sc3{position:relative;width:100%;max-width:470px;min-height:400px}.sc3 .bl{position:absolute;border-radius:50%}.sc3 .b1{width:300px;height:300px;background:#ffc23d;left:60px;top:40px}.sc3 .b2{width:80px;height:80px;background:#ff8fab;right:20px;bottom:30px}
+.sc3 .pv{position:absolute;left:50%;top:58px;bottom:auto;width:280px;transform:translateX(-50%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}.don{position:absolute;width:110px;left:0;top:0;z-index:3}
+.sc3 .ch1{top:16px;right:6px}.sc3 .ch2{top:auto;bottom:70px;left:0}.sc3 .ch3{bottom:8px;right:30px;display:block}
+.wc{position:absolute;top:10px;right:12px;display:flex;gap:6px}.wc button{width:14px;height:14px;border-radius:50%;border:0;cursor:pointer;padding:0}.wm{background:#ffbd2e}.wx{background:#28c840}.wc button:hover{transform:scale(1.25)}
+.pvb{overflow:hidden;max-height:300px;transition:max-height .4s ease,opacity .3s}.pv.mini .pvb{max-height:0;opacity:0}.sc3 .pv.maxd{transform:translateX(-50%) scale(1.22)}
+.btn{transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-2px) scale(1.04)}.btn:active{transform:scale(.97)}
+.c{position:relative;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.c:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 34px rgba(20,18,43,.14)}.c::after{content:"⤢";position:absolute;top:14px;right:16px;opacity:.55;font-size:18px}
+.fsi{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:38px;flex:none}
+.step{transition:transform .25s}.step:hover{transform:translateX(6px)}
+details{transition:background .2s}details summary{list-style:none;display:flex;justify-content:space-between;gap:12px}details summary::-webkit-details-marker{display:none}details summary::after{content:"+";font-size:22px;color:var(--or);transition:transform .3s}details[open] summary::after{content:"–"}details[open]>p{animation:dn .35s ease}@keyframes dn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.md{position:fixed;inset:0;background:rgba(20,18,43,.55);display:grid;place-items:center;z-index:50;padding:20px;opacity:0;transition:opacity .3s}.md.show{opacity:1}.mdb{background:#fff;border-radius:28px;padding:34px 30px 28px;max-width:440px;width:100%;text-align:center;transform:scale(.6) rotate(-4deg);opacity:0;transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s;position:relative}.md.show .mdb{transform:none;opacity:1}
+.mdi{font-size:64px;margin-bottom:6px}.mdb h3{font-size:26px}.mdb p{color:var(--mut);margin:8px 0 22px}.mdx{position:absolute;top:14px;right:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.fx-rise{animation:fxr .55s cubic-bezier(.2,.8,.2,1)}.fx-zoom{animation:fxz .6s cubic-bezier(.2,1.2,.4,1)}.fx-slide{animation:fxs .55s cubic-bezier(.2,.8,.2,1)}.fx-flip{animation:fxf .65s cubic-bezier(.2,.8,.2,1)}.fx-fade{animation:fxd .5s ease}
+@keyframes fxr{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}@keyframes fxz{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}@keyframes fxs{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}@keyframes fxf{from{opacity:0;transform:perspective(900px) rotateX(-22deg) translateY(30px)}to{opacity:1;transform:none}}@keyframes fxd{from{opacity:0}to{opacity:1}}
+@media(max-width:820px){.sc{margin-top:10px}.sb{top:auto;bottom:14px;width:40px;height:40px}.dots{bottom:30px}.prev{left:calc(50% - 120px)}.next{right:calc(50% - 120px)}.sc3{min-height:370px}.sc3 .ch3{display:none}.sc3 .pv{width:250px}.fsw{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.dots{pointer-events:none}.dots button{pointer-events:auto}
+.wc{top:12px;right:14px;gap:10px}.wc button{width:20px;height:20px}.sc3 .ch1{top:6px;left:0;right:auto}.don{left:auto;right:0;top:auto;bottom:80px;width:96px;z-index:1}
 </style></head><body>
-<header><div class="w"><a class="logo" href="#/">Sylla<b>map</b></a><a class="l" href="#how" data-hi="यह कैसे काम करता है">How it works</a><a class="l" href="#faq" data-hi="प्रश्न">Questions</a><a class="l" href="#/about" data-hi="हमारे बारे में">About</a><a class="l" href="#/tools" data-hi="टूल्स">Tools</a><a class="l" href="#/guides" data-hi="गाइड">Guides</a><a class="l" href="#/contact" data-hi="संपर्क">Contact</a><button id="lg" type="button" class="lgb">हिंदी</button><a class="l al" href="app.html" data-hi="लॉग इन">Log in</a></div></header>
+<header><div class="w"><a class="logo" href="#/"><svg viewBox="0 0 256 256" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7cf5"/><stop offset="1" stop-color="#3a2d9c"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#lg1)"/><path d="M176 72C128 44 70 74 92 112c20 34 78 20 74 62-4 40-62 44-84 18" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="72" r="17" fill="#ff7a45" stroke="#fff" stroke-width="8"/><circle cx="82" cy="192" r="12" fill="none" stroke="#ffd166" stroke-width="8"/></svg><span>Sylla<b>map</b></span></a><a class="l" href="#how" data-hi="यह कैसे काम करता है">How it works</a><a class="l" href="#faq" data-hi="प्रश्न">Questions</a><a class="l" href="#/about" data-hi="हमारे बारे में">About</a><a class="l" href="#/tools" data-hi="टूल्स">Tools</a><a class="l" href="#/guides" data-hi="गाइड">Guides</a><a class="l" href="#/contact" data-hi="संपर्क">Contact</a><button id="lg" type="button" class="lgb">हिंदी</button><a class="l al" href="app.html" data-hi="लॉग इन">Log in</a></div></header>
 <div id="bn" class="bn hide"></div>
 
 <div id="home">
-<div class="w hero">
- <div>
+<div class="herobg" id="hs"><div class="slides">
+<div class="slide on"><div class="w hero"><div>
   <h1 data-hi="वही पढ़ें, जो पिछले प्रश्नपत्रों में सच में पूछा गया।">Study what past papers actually ask.</h1>
   <p data-hi="पिछले वर्षों के प्रश्नपत्र और अपना पाठ्यक्रम अपलोड करें। Syllamap गिनता है कि कौन-से टॉपिक कितनी बार आए, हर गिनती के पीछे के असली प्रश्न दिखाता है, और कमी वाले हिस्सों के लिए नए अभ्यास प्रश्न बनाता है।">Upload previous year question papers and your syllabus. Syllamap counts which topics come up, shows you the exact questions behind every count, and writes fresh practice questions for the gaps.</p>
   <div class="cta"><a class="btn" href="app.html#signup" data-hi="खाता बनाएँ">Create account</a><a class="btn o" href="#how" data-hi="देखें यह कैसे काम करता है">See how it works</a></div>
- </div>
- <div class="pv" role="img" aria-label="Preview of a topic frequency screen using sample data">
+ </div><div class="sc"><svg class="ill" viewBox="0 0 480 420" role="img" aria-label="Two students with bags and books"><circle cx="250" cy="215" r="175" fill="#ffc23d"/><circle cx="92" cy="86" r="42" fill="#ff8fab"/><circle cx="420" cy="100" r="26" fill="#6d5bd0"/><ellipse cx="240" cy="392" rx="175" ry="16" fill="#14122b" opacity=".12"/>
+<g transform="translate(108 66) scale(1)"><rect x="30" y="215" width="23" height="95" rx="10" fill="#2b2a5a"/><rect x="63" y="215" width="23" height="95" rx="10" fill="#2b2a5a"/><ellipse cx="41" cy="313" rx="19" ry="8" fill="#14122b"/><ellipse cx="76" cy="313" rx="19" ry="8" fill="#14122b"/>
+<rect x="2" y="104" width="40" height="100" rx="16" fill="#6d5bd0"/><rect x="24" y="96" width="72" height="130" rx="28" fill="#ff6b35"/><rect x="31" y="108" width="9" height="84" rx="4" fill="#00000026"/>
+<path d="M92 120C122 132 124 166 100 176" stroke="#ff6b35" stroke-width="19" stroke-linecap="round" fill="none"/><circle cx="98" cy="176" r="10" fill="#c68642"/><rect x="84" y="158" width="36" height="46" rx="5" fill="#ffd166" transform="rotate(-8 100 180)"/><rect x="90" y="166" width="24" height="5" rx="2" fill="#fff" transform="rotate(-8 100 180)"/>
+<rect x="50" y="82" width="20" height="20" rx="8" fill="#c68642"/><circle cx="60" cy="58" r="34" fill="#c68642"/><path d="M26 56C24 18 96 14 94 56C84 38 40 38 26 56Z" fill="#1d1a2f"/><circle cx="48" cy="60" r="3.6" fill="#14122b"/><circle cx="72" cy="60" r="3.6" fill="#14122b"/><path d="M50 74Q60 85 70 74" stroke="#14122b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="41" cy="70" r="5" fill="#ff8fab" opacity=".55"/><circle cx="79" cy="70" r="5" fill="#ff8fab" opacity=".55"/></g><g transform="translate(252 56) scale(1.04)"><rect x="30" y="215" width="23" height="95" rx="10" fill="#3a2d9c"/><rect x="63" y="215" width="23" height="95" rx="10" fill="#3a2d9c"/><ellipse cx="41" cy="313" rx="19" ry="8" fill="#14122b"/><ellipse cx="76" cy="313" rx="19" ry="8" fill="#14122b"/>
+<rect x="2" y="104" width="40" height="100" rx="16" fill="#ffc23d"/><rect x="24" y="96" width="72" height="130" rx="28" fill="#14b8a6"/><rect x="31" y="108" width="9" height="84" rx="4" fill="#00000026"/>
+<path d="M92 120C122 132 124 166 100 176" stroke="#14b8a6" stroke-width="19" stroke-linecap="round" fill="none"/><circle cx="98" cy="176" r="10" fill="#f0c08a"/><rect x="84" y="158" width="36" height="46" rx="5" fill="#ff8fab" transform="rotate(-8 100 180)"/><rect x="90" y="166" width="24" height="5" rx="2" fill="#fff" transform="rotate(-8 100 180)"/>
+<rect x="50" y="82" width="20" height="20" rx="8" fill="#f0c08a"/><circle cx="60" cy="58" r="34" fill="#f0c08a"/><path d="M26 58C22 16 98 12 94 58C86 40 38 40 26 58Z" fill="#3a1f1a"/><path d="M92 40C124 40 124 98 100 112C110 84 98 66 90 60Z" fill="#3a1f1a"/><circle cx="48" cy="60" r="3.6" fill="#14122b"/><circle cx="72" cy="60" r="3.6" fill="#14122b"/><path d="M50 74Q60 85 70 74" stroke="#14122b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="41" cy="70" r="5" fill="#ff8fab" opacity=".55"/><circle cx="79" cy="70" r="5" fill="#ff8fab" opacity=".55"/></g>
+<g class="fl"><rect x="30" y="196" width="58" height="44" rx="6" fill="#14b8a6"/><rect x="38" y="205" width="40" height="6" rx="3" fill="#fff"/><rect x="38" y="217" width="26" height="6" rx="3" fill="#fff"/></g>
+<g class="fl f2"><g transform="rotate(25 410 230)"><rect x="403" y="190" width="14" height="70" rx="4" fill="#ff6b35"/><path d="M403 262l7 17 7-17z" fill="#f4d3a1"/></g></g>
+<g class="fl f3"><path d="M376 54L416 38L456 54L416 70Z" fill="#14122b"/><path d="M394 64v16c12 9 34 9 44 0V64" fill="#3a2d9c"/></g></svg></div></div></div>
+<div class="slide"><div class="w hero"><div><h2 class="hh" data-hi="सिर्फ़ पाठ्यक्रम नहीं, अपना दिन भी प्लान करें।">Plan your day, not just your syllabus.</h2><p data-hi="अपने काम या क्लास के समय के हिसाब से रोज़ की समय-सारणी बनाएँ, और परीक्षा तक के दिन गिनें।">Build a daily timetable around your work or class timings, and count the days left to your exam.</p><div class="cta"><a class="btn" href="#/tools" data-hi="स्टडी टूल्स आज़माएँ">Try the study tools</a></div></div><div class="sc"><svg class="ill" viewBox="0 0 480 420" role="img" aria-label="A daily timetable with a clock and calendar"><circle cx="240" cy="215" r="175" fill="#d6f2fd"/><circle cx="64" cy="70" r="30" fill="#ffc23d"/><circle cx="440" cy="330" r="34" fill="#ff8fab"/><rect x="70" y="50" width="250" height="310" rx="24" fill="#fff"/><rect x="70" y="50" width="250" height="52" rx="24" fill="#6d5bd0"/><rect x="70" y="80" width="250" height="22" fill="#6d5bd0"/><circle cx="104" cy="128" r="11" fill="#ff6b35"/><rect x="128" y="118" width="150" height="20" rx="10" fill="#ff6b35" opacity=".35"/><circle cx="104" cy="186" r="11" fill="#14b8a6"/><rect x="128" y="176" width="110" height="20" rx="10" fill="#14b8a6" opacity=".35"/><circle cx="104" cy="244" r="11" fill="#6d5bd0"/><rect x="128" y="234" width="160" height="20" rx="10" fill="#6d5bd0" opacity=".35"/><circle cx="104" cy="302" r="11" fill="#ffc23d"/><rect x="128" y="292" width="90" height="20" rx="10" fill="#ffc23d" opacity=".35"/>
+<g class="fl"><circle cx="372" cy="140" r="62" fill="#fff" stroke="#14122b" stroke-width="7"/><path d="M372 140V102M372 140L396 154" stroke="#14122b" stroke-width="7" stroke-linecap="round"/><circle cx="372" cy="140" r="6" fill="#ff6b35"/></g>
+<g class="fl f2"><rect x="330" y="236" width="112" height="112" rx="16" fill="#fff"/><rect x="330" y="236" width="112" height="30" rx="16" fill="#ff6b35"/><rect x="330" y="252" width="112" height="14" fill="#ff6b35"/><circle cx="360" cy="296" r="8" fill="#d6f2fd"/><circle cx="386" cy="296" r="8" fill="#d6f2fd"/><circle cx="412" cy="296" r="8" fill="#d6f2fd"/><circle cx="360" cy="322" r="8" fill="#d6f2fd"/><circle cx="386" cy="322" r="9" fill="#14b8a6"/><circle cx="412" cy="322" r="8" fill="#d6f2fd"/></g>
+<g class="fl f3"><circle cx="86" cy="378" r="24" fill="#14b8a6"/><path d="M75 378l8 8 14-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></div></div>
+<div class="slide"><div class="w hero"><div><h2 class="hh" data-hi="हर क्रम के साथ उसका सबूत।">Every ranking shows its evidence.</h2><p data-hi="प्रश्नपत्र विश्लेषण जल्द आ रहा है: टॉपिक इस आधार पर क्रम में, कि वे कितनी बार और कब पूछे गए, और हर संख्या के पीछे के प्रश्न।">Paper analysis is coming soon: topics ranked by how often and how recently they were asked, with the questions behind every number.</p><div class="cta"><a class="btn" href="#how" data-hi="देखें यह कैसे काम करता है">See how it works</a></div></div><div class="sc"><div class="sc3"><span class="bl b1"></span><span class="bl b2"></span><svg class="don fl f2" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="#fff" stroke-width="20"/><circle cx="60" cy="60" r="44" fill="none" stroke="#ff6b35" stroke-width="20" stroke-dasharray="120 276" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#14b8a6" stroke-width="20" stroke-dasharray="70 276" stroke-dashoffset="-120" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#6d5bd0" stroke-width="20" stroke-dasharray="50 276" stroke-dashoffset="-190" transform="rotate(-90 60 60)"/></svg><div class="pv" aria-label="Preview of a topic frequency screen using sample data"><div class="wc"><button class="wm" aria-label="Minimise preview" title="Minimise"></button><button class="wx" aria-label="Maximise preview" title="Maximise"></button></div><div class="pvb">
   <h3 data-hi="टॉपिक की आवृत्ति">Topic frequency</h3><small data-hi="पूर्वावलोकन स्क्रीन">Preview screen</small>
   <div class="row"><span>Thermodynamics</span><span><i style="width:100%"></i></span><em data-hi="6 में से 6 वर्ष">6 of 6 yrs</em></div>
   <div class="row"><span>Calculus</span><span><i style="width:83%"></i></span><em data-hi="6 में से 5 वर्ष">5 of 6 yrs</em></div>
   <div class="row"><span>Genetics</span><span><i style="width:67%"></i></span><em data-hi="6 में से 4 वर्ष">4 of 6 yrs</em></div>
   <div class="row"><span>Optics</span><span><i style="width:33%"></i></span><em data-hi="6 में से 2 वर्ष">2 of 6 yrs</em></div>
   <div class="note" data-hi="नमूना डेटा। यह केवल बनावट दिखाता है, असली परीक्षा के नतीजे नहीं।">Sample data. This shows the layout, not real exam results.</div>
- </div>
-</div>
-
+ </div></div><span class="chip ch1" data-hi="🔥 आज की योजना तैयार">🔥 Daily plan ready</span><span class="chip ch2" data-hi="✅ हर क्रम के साथ सबूत">✅ Every rank shows evidence</span><span class="chip ch3" data-hi="📅 परीक्षा काउंटडाउन">📅 Exam countdown</span></div></div></div></div></div>
+<button class="sb prev" aria-label="Previous slide">‹</button><button class="sb next" aria-label="Next slide">›</button><div class="dots"></div><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 90 480 0 720 40S1200 80 1440 30V80H0Z" fill="#fff"/></svg></div>
+<div class="w tiles"><div class="tile t1"><b data-hi="कोई भी परीक्षा">Any exam</b><span data-hi="अगर आपके पास प्रश्नपत्र और पाठ्यक्रम हो">If you have the papers and syllabus</span></div><div class="tile t2"><b data-hi="2 भाषाएँ">2 languages</b><span data-hi="English और हिंदी">English and Hindi</span></div><div class="tile t3"><b data-hi="रोज़ की योजना">Daily plan</b><span data-hi="समय-सारणी और काउंटडाउन आज से">Timetable and countdown today</span></div><div class="tile t4"><b data-hi="सबूत">Evidence</b><span data-hi="हर क्रम अपना स्रोत दिखाता है">Every ranking shows its source</span></div></div>
+<section class="fs"><div class="w fsw"><div class="fsi" aria-hidden="true">💬</div><div><p class="fq" data-hi="“ज़्यादातर छात्र मेहनत से पढ़ते हैं, पर यह कभी नहीं गिनते कि पिछले प्रश्नपत्र बार-बार क्या दोहराते हैं।”">“Most students prepare hard without ever counting what past papers keep repeating.”</p><p class="fsn"><b id="fsn">Shubham Kumar</b> · <span data-hi="संस्थापक, Syllamap">Founder, Syllamap</span> · <a href="#/about" data-hi="और पढ़ें">Read more</a></p></div></div></section>
 <section class="a" id="how"><div class="w"><h2 data-hi="पुराने प्रश्नपत्रों से पढ़ाई की योजना तक">From old papers to a study plan</h2><p class="lead" data-hi="चार चरण, और हर चरण पर आप सबूत खुद जाँच सकते हैं।">Four steps, and you can check the evidence at every one.</p>
  <div class="g3" style="grid-template-columns:repeat(2,1fr)">
   <div class="step"><span>1</span><div><h3 data-hi="अपलोड">Upload</h3><p data-hi="प्रश्नपत्र और पाठ्यक्रम PDF के रूप में जोड़ें। स्कैन किए पन्ने OCR से पढ़े जाते हैं, और जो पन्ने पढ़े नहीं जा सकते उन्हें छोड़ा नहीं जाता, बताया जाता है।">Add question papers and the syllabus as PDFs. Scanned pages are read with OCR, and unreadable pages are flagged, not skipped.</p></div></div>
@@ -159,6 +241,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  <div id="ci" class="ci"></div>
  <form id="ct"><label for="n3" data-hi="नाम">Name</label><input id="n3" type="text" required autocomplete="name"><label for="e3" data-hi="ईमेल">Email</label><input id="e3" type="email" required autocomplete="email"><label for="t3" data-hi="संदेश">Message</label><textarea id="t3" rows="5" required></textarea><input type="checkbox" id="b3" tabindex="-1" autocomplete="off" style="display:none"><p class="fine" data-hi="हम आपकी जानकारी का इस्तेमाल सिर्फ़ जवाब देने के लिए करते हैं। देखें &lt;a href=&quot;#/privacy&quot;&gt;गोपनीयता पेज&lt;/a&gt;।">We use your details only to reply. See the <a href="#/privacy">privacy page</a>.</p><button class="btn" type="submit" data-hi="संदेश भेजें">Send message</button></form><div class="msg" role="status" id="m3"></div></div>
 
+<div id="md" class="md" hidden><div class="mdb" role="dialog" aria-modal="true" aria-labelledby="mdt"><button class="mdx" id="mdc" data-hi="छोटा करें">Minimise</button><div class="mdi" id="mdi"></div><h3 id="mdt"></h3><p id="mdp"></p><a class="btn" href="app.html#signup" data-hi="खाता बनाएँ">Create account</a></div></div>
 <footer><div class="w"><span data-hi="© Syllamap. अनुमान संभावना बताते हैं, निश्चितता नहीं।">© Syllamap. Predictions show likelihood, not certainty.</span><span><a href="app.html" data-hi="लॉग इन">Log in</a> · <a href="#/about" data-hi="हमारे बारे में">About</a> · <a href="#/tools" data-hi="टूल्स">Tools</a> · <a href="#/guides" data-hi="गाइड">Guides</a> · <a href="#/contact" data-hi="संपर्क">Contact</a> · <a href="#/privacy" data-hi="गोपनीयता">Privacy</a> · <a href="#/terms" data-hi="शर्तें">Terms</a></span></div></footer>
 <script>
 // Web3Forms access key (public by design). Form entries go to the email it was created with.
@@ -169,7 +252,7 @@ const $=id=>document.getElementById(id);
 const T=(a,b)=>window.hi&&window.hi()?b:a;
 const v={home:$('home'),contact:$('contact'),privacy:$('privacy'),terms:$('terms'),tools:$('tools'),about:$('about'),guides:$('guides')};
 function route(){const h=location.hash;const k={'#/contact':'contact','#/privacy':'privacy','#/terms':'terms','#/tools':'tools','#/about':'about','#/guides':'guides'}[h]||'home';
- for(const n in v)v[n].classList.toggle('hide',n!==k);if(k==='home'&&h.length>2&&!h.startsWith('#/')){const t=document.querySelector(h);t&&t.scrollIntoView()}else window.scrollTo(0,0)}
+ for(const n in v)v[n].classList.toggle('hide',n!==k);const FX={home:'rise',about:'zoom',tools:'slide',guides:'flip',contact:'rise',privacy:'fade',terms:'fade'},el=v[k];['rise','zoom','slide','flip','fade'].forEach(x=>el.classList.remove('fx-'+x));void el.offsetWidth;el.classList.add('fx-'+(FX[k]||'rise'));if(k==='home'&&h.length>2&&!h.startsWith('#/')){const t=document.querySelector(h);t&&t.scrollIntoView()}else window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 const SB_URL="https://prgbzkascygyzstsuore.supabase.co",SB_KEY="sb_publishable_GiNeTcOMeQZp2k-UiKUQHw_GyfOrY_a";
 const SOC=[['instagram','Instagram'],['youtube','YouTube'],['telegram','Telegram'],['twitter','X']];
@@ -183,7 +266,8 @@ function renderContact(){const c=CONTACT,b=$('ci');b.textContent='';
 function renderAbout(){const c=CONTACT,b=$('ab');b.textContent='';
  if(c.photo){const i=document.createElement('img');i.src=c.photo;i.alt=c.name||'Syllamap';i.onerror=()=>i.remove();b.appendChild(i)}
  if(c.about){const p=document.createElement('p');p.className='ab-t';p.textContent=c.about;b.appendChild(p)}
- if(c.name){const p=document.createElement('p'),t=document.createElement('b'),r=document.createElement('span');p.className='ab-n';t.textContent=c.name;r.textContent='Founder, Syllamap';p.appendChild(t);p.appendChild(r);b.appendChild(p)}}
+ if(c.name){const p=document.createElement('p'),t=document.createElement('b'),r=document.createElement('span');p.className='ab-n';t.textContent=c.name;r.textContent='Founder, Syllamap';p.appendChild(t);p.appendChild(r);b.appendChild(p)}
+ const fn=$('fsn');if(fn&&c.name)fn.textContent=c.name}
 renderContact();renderAbout();
 fetch(SB_URL+'/rest/v1/site_settings?id=eq.1&select=*',{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():[]).then(a=>{const t=a[0];if(!t)return;
  ['name','email','whatsapp','instagram','youtube','telegram','twitter','about'].forEach(k=>{if(t[k])CONTACT[k]=t[k]});if(t.photo_url)CONTACT.photo=t.photo_url;renderContact();renderAbout();
@@ -219,4 +303,22 @@ $('ct').onsubmit=e=>{e.preventDefault();send({subject:'Syllamap contact message'
   document.getElementById('lg').textContent=l==='hi'?'English':'हिंदी';renderContact();renderAbout()}
  document.getElementById('lg').onclick=()=>{l=l==='hi'?'en':'hi';try{localStorage.setItem('lang',l)}catch(e){}apply()};
  apply()})();
+
+(()=>{document.documentElement.classList.add('js');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+ document.querySelectorAll('.step,.c,.tile,.honest,#faq details,.fsw').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*90+'ms');io.observe(el)});
+ const root=document.getElementById('hs'),sl=[...root.querySelectorAll('.slide')],dots=root.querySelector('.dots');let i=0,t;
+ sl.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));b.onclick=()=>go(k);dots.appendChild(b)});
+ function reset(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>go(i+1),7000)}
+ function go(n){i=(n+sl.length)%sl.length;sl.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));reset()}
+ root.querySelector('.prev').onclick=()=>go(i-1);root.querySelector('.next').onclick=()=>go(i+1);
+ root.addEventListener('mouseenter',()=>clearInterval(t));root.addEventListener('mouseleave',reset);
+ let x0=null;root.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});root.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));x0=null});go(0);
+ const pv=document.querySelector('.pv');if(pv){pv.querySelector('.wm').onclick=()=>pv.classList.toggle('mini');pv.querySelector('.wx').onclick=()=>pv.classList.toggle('maxd')}
+ const IC=['📊','📈','🔎','✍️','⏱️','📄'],md=document.getElementById('md');
+ function open(c,k){document.getElementById('mdi').textContent=IC[k]||'⭐';document.getElementById('mdt').textContent=c.querySelector('h3').textContent;document.getElementById('mdp').textContent=c.querySelector('p').textContent;md.hidden=false;void md.offsetWidth;md.classList.add('show');document.getElementById('mdc').focus()}
+ function close(){md.classList.remove('show');setTimeout(()=>{md.hidden=true},320)}
+ document.querySelectorAll('.c').forEach((c,k)=>{c.tabIndex=0;c.setAttribute('role','button');c.onclick=()=>open(c,k);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c,k)}}});
+ document.getElementById('mdc').onclick=close;md.addEventListener('click',e=>{if(e.target===md)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!md.hidden)close()});
+})();
 </script></body></html>
