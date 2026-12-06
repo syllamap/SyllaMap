@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syllamap – Study what past papers actually ask</title>
 <meta name="description" content="Upload previous year question papers and your syllabus. Syllamap shows which topics are asked most, with the evidence, and builds practice questions.">
@@ -117,8 +118,21 @@ details{transition:background .2s}details summary{list-style:none;display:flex;j
 [hidden]{display:none!important}
 .dots{pointer-events:none}.dots button{pointer-events:auto}
 .wc{top:12px;right:14px;gap:10px}.wc button{width:20px;height:20px}.sc3 .ch1{top:6px;left:0;right:auto}.don{left:auto;right:0;top:auto;bottom:80px;width:96px;z-index:1}
+
+html[data-theme="dark"]{--bg:#0f1020;--ink:#f1efff;--mut:#b3b0cc;--line:#2a2a45;--alt:#14152a;--pu:#a99cf5;--pu2:#25235a;--g1:#17382c;--g2:#2a2766;--g3:#3d3516;--g4:#143247;color-scheme:dark}
+html[data-theme="dark"] .herobg{background:linear-gradient(180deg,#1a1630,#0f1020)}
+html[data-theme="dark"] .wave path{fill:#0f1020}
+html[data-theme="dark"] .chip{background:#2a2a45;color:#f1efff}
+html[data-theme="dark"] .pv{background:#1c1d38}
+html[data-theme="dark"] .btn.o{background:transparent;color:#f1efff;border-color:#f1efff}
+html[data-theme="dark"] .sb{background:#2a2a45;color:#fff}
+html[data-theme="dark"] .dots button{background:#3a3a5a}html[data-theme="dark"] .dots button.on{background:#ff6b35}
+html[data-theme="dark"] .mdb,html[data-theme="dark"] .mdx{background:#1c1d38;color:#f1efff}
+html[data-theme="dark"] .fsi{background:#2a2a45}html[data-theme="dark"] .fsw img{border-color:#2a2a45}
+html[data-theme="dark"] .lgb{background:#1c1d38}html[data-theme="dark"] header{background:#0f1020}
+.lgb{min-width:40px}
 </style></head><body>
-<header><div class="w"><a class="logo" href="#/"><svg viewBox="0 0 256 256" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7cf5"/><stop offset="1" stop-color="#3a2d9c"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#lg1)"/><path d="M176 72C128 44 70 74 92 112c20 34 78 20 74 62-4 40-62 44-84 18" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="72" r="17" fill="#ff7a45" stroke="#fff" stroke-width="8"/><circle cx="82" cy="192" r="12" fill="none" stroke="#ffd166" stroke-width="8"/></svg><span>Sylla<b>map</b></span></a><a class="l" href="#how" data-hi="यह कैसे काम करता है">How it works</a><a class="l" href="#faq" data-hi="प्रश्न">Questions</a><a class="l" href="#/about" data-hi="हमारे बारे में">About</a><a class="l" href="#/tools" data-hi="टूल्स">Tools</a><a class="l" href="#/guides" data-hi="गाइड">Guides</a><a class="l" href="#/contact" data-hi="संपर्क">Contact</a><button id="lg" type="button" class="lgb">हिंदी</button><a class="l al" href="app.html" data-hi="लॉग इन">Log in</a></div></header>
+<header><div class="w"><a class="logo" href="#/"><svg viewBox="0 0 256 256" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7cf5"/><stop offset="1" stop-color="#3a2d9c"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#lg1)"/><path d="M176 72C128 44 70 74 92 112c20 34 78 20 74 62-4 40-62 44-84 18" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="72" r="17" fill="#ff7a45" stroke="#fff" stroke-width="8"/><circle cx="82" cy="192" r="12" fill="none" stroke="#ffd166" stroke-width="8"/></svg><span>Sylla<b>map</b></span></a><a class="l" href="#how" data-hi="यह कैसे काम करता है">How it works</a><a class="l" href="#faq" data-hi="प्रश्न">Questions</a><a class="l" href="#/about" data-hi="हमारे बारे में">About</a><a class="l" href="#/tools" data-hi="टूल्स">Tools</a><a class="l" href="#/guides" data-hi="गाइड">Guides</a><a class="l" href="#/contact" data-hi="संपर्क">Contact</a><button id="lg" type="button" class="lgb">हिंदी</button><button id="thm" type="button" class="lgb" aria-label="Dark mode" title="Dark mode">🌙</button><a class="l al" href="app.html" data-hi="लॉग इन">Log in</a></div></header>
 <div id="bn" class="bn hide"></div>
 
 <div id="home">
@@ -321,4 +335,8 @@ $('ct').onsubmit=e=>{e.preventDefault();send({subject:'Syllamap contact message'
  document.querySelectorAll('.c').forEach((c,k)=>{c.tabIndex=0;c.setAttribute('role','button');c.onclick=()=>open(c,k);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c,k)}}});
  document.getElementById('mdc').onclick=close;md.addEventListener('click',e=>{if(e.target===md)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!md.hidden)close()});
 })();
+
+(()=>{const b=document.getElementById('thm');if(!b)return;const d=document.documentElement;
+ const show=()=>{b.textContent=d.dataset.theme==='dark'?'☀️':'🌙';b.setAttribute('aria-pressed',d.dataset.theme==='dark')};
+ b.onclick=()=>{const t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}show()};show()})();
 </script></body></html>

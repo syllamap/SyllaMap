@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Syllamap – Admin</title>
 <style>
 :root{--bg:#fff;--ink:#14163a;--mut:#565a80;--line:#e3e5f1;--pu:#6d5bd0;--pu2:#ece9fb}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0f26;--ink:#eceefb;--mut:#a3a7cc;--line:#262a5a;--pu:#9a8cf0;--pu2:#25235a;color-scheme:dark}}
+html[data-theme="dark"]{--bg:#0d0f26;--ink:#eceefb;--mut:#a3a7cc;--line:#262a5a;--pu:#9a8cf0;--pu2:#25235a;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
 main{max-width:560px;margin:0 auto;padding:24px 20px 64px}h1{font-size:26px;margin:8px 0}a{color:var(--pu)}
 label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
