@@ -204,8 +204,8 @@ html[data-theme="dark"] .lgb{background:#1c1d38}html[data-theme="dark"] header{b
 <div id="privacy" class="legal hide"><h1 data-hi="गोपनीयता">Privacy</h1><p class="fine">Last updated: November 2026</p>
 <h2>What we collect</h2><p>If you use the contact form we receive your name, email and message. If you create an account we also store your name, email, mobile number and the profile details you choose to give: your exam, when you started preparing, how you study, your target year, your study hours and your work timings. The mobile number is not verified. If you sign in with Google, Google shares your name and email with us.</p>
 <h2>How we use it</h2><p>We use your email to run your account and send account messages such as confirmation and password reset, and your message to reply to you. We do not sell your information.</p>
-<h2>Who handles it</h2><p>Form entries are sent to us through the Web3Forms service, and account data is stored with Supabase. If you message us on WhatsApp, that chat is handled by WhatsApp under its own policy. This site is hosted on GitHub Pages and loads fonts from Google Fonts, so those services may see your IP address when you visit.</p>
-<h2>Cookies and tracking</h2><p>We do not currently run ads or tracking cookies. If that changes, we will update this page.</p>
+<h2>Who handles it</h2><p>Form entries are sent to us through the Web3Forms service, and account data is stored with Supabase. If you message us on WhatsApp, that chat is handled by WhatsApp under its own policy. This site is hosted on GitHub Pages and loads fonts from Google Fonts, so those services may see your IP address when you visit. Visits are counted with Cloudflare Web Analytics.</p>
+<h2>Cookies and tracking</h2><p>We do not run ads. We use Cloudflare Web Analytics to count visits and page performance, and Cloudflare says it does not track individual visitors. If we add other tools, we will update this page.</p>
 <h2>Your choices</h2><p>You can delete your account from the Profile tab after logging in. You can also send a request through the <a href="#/contact">contact form</a>.</p></div>
 
 <div id="guides" class="legal hide"><h1 data-hi="गाइड">Guides</h1><p class="fine">Short, practical reads for exam preparation.</p>
@@ -340,4 +340,5 @@ $('ct').onsubmit=e=>{e.preventDefault();send({subject:'Syllamap contact message'
 (()=>{const b=document.getElementById('thm');if(!b)return;const d=document.documentElement;
  const show=()=>{b.textContent=d.dataset.theme==='dark'?'☀️':'🌙';b.setAttribute('aria-pressed',d.dataset.theme==='dark')};
  b.onclick=()=>{const t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}show()};show()})();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7b8eb86764e64eb19921004c4e964f4c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
