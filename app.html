@@ -41,6 +41,7 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 html[data-theme="dark"] .tabs button[aria-selected=true]{background:#2a2766;color:#fff}
 html[data-theme="dark"] .btn.o{background:transparent;color:#f1efff;border-color:#f1efff}
 html[data-theme="dark"] .ring .bg{stroke:#2a2a45}html[data-theme="dark"] .danger{background:#3a1f22}
+.ttact{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.ttact.hide{display:none!important}
 </style></head><body>
 <header><a class="logo" href="index.html" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 256 256" width="32" height="32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7cf5"/><stop offset="1" stop-color="#3a2d9c"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#lg2)"/><path d="M176 72C128 44 70 74 92 112c20 34 78 20 74 62-4 40-62 44-84 18" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="72" r="17" fill="#ff7a45" stroke="#fff" stroke-width="8"/><circle cx="82" cy="192" r="12" fill="none" stroke="#ffd166" stroke-width="8"/></svg><span>Sylla<b>map</b></span></a><button id="lg" type="button" class="lgb">हिंदी</button><button id="thm" type="button" class="lgb" aria-label="Dark mode" title="Dark mode">🌙</button><button class="btn o hide" id="out" data-hi="लॉग आउट">Log out</button></header>
 
@@ -80,7 +81,7 @@ html[data-theme="dark"] .ring .bg{stroke:#2a2a45}html[data-theme="dark"] .danger
 
  <section id="pl" class="hide"><h1 data-hi="रोज़ की समय-सारणी">Daily timetable</h1><p class="fine" data-hi="आपके पढ़ाई के घंटों और काम के समय से बनी है। इन्हें प्रोफ़ाइल में बदलें।">Built from your study hours and work timings. Edit them in Profile.</p>
   <label for="sb" data-hi="विषय (कॉमा से अलग करें)">Subjects (separate with commas)</label><input id="sb" placeholder="e.g. Polity, History, Geography" data-hi-ph="जैसे: राजव्यवस्था, इतिहास, भूगोल"><br><br><button class="btn" id="mk" data-hi="समय-सारणी बनाएँ">Make timetable</button>
-  <div class="card c3 hide" id="tt"></div></section>
+  <div class="card c3 hide" id="tt"></div><div id="ta" class="ttact hide"><button class="btn o" type="button" data-tt="dl" data-hi="इमेज डाउनलोड करें">Download image</button><button class="btn o" type="button" data-tt="sh" data-hi="शेयर करें">Share</button></div></section>
 
  <section id="hi" class="hide"><h1 data-hi="हिस्ट्री">History</h1><div id="hl"></div></section>
 
@@ -112,18 +113,18 @@ const Y=new Date().getFullYear();$('ty').innerHTML=[0,1,2,3,4].map(i=>`<option>$
 let mode='up',sb,user,prof=null;
 if(!SUPABASE_URL||!SUPABASE_KEY){msg('am',T('Accounts are not connected yet. Please check back soon.','खाते अभी जुड़े नहीं हैं। कृपया बाद में देखें।'));$('ab').disabled=true;$('gg').disabled=true}else sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function setMode(m){mode=m;$('sf').classList.toggle('hide',m!='up');$('nm').required=$('mb').required=m=='up';$('t-up').setAttribute('aria-selected',m=='up');$('t-in').setAttribute('aria-selected',m=='in');$('lk').classList.toggle('hide',m=='up');$('ah').textContent=m=='up'?T('Create your account','अपना खाता बनाएँ'):T('Welcome back','वापसी पर स्वागत है');$('ab').textContent=m=='up'?T('Sign up','साइन अप'):T('Log in','लॉग इन');$('pw').autocomplete=m=='up'?'new-password':'current-password'}
-$('gg').onclick=()=>sb&&sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+$('gg').onclick=()=>{if(!sb)return;setFresh();sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})};
 $('t-up').onclick=()=>setMode('up');$('t-in').onclick=()=>setMode('in');if(location.hash=='#signup')setMode('up');
 $('af').onsubmit=async e=>{e.preventDefault();if(!sb)return;$('ab').disabled=true;const c={email:$('em').value,password:$('pw').value};
  if(mode=='up'){const{data,error}=await sb.auth.signUp({...c,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:$('nm').value,mobile:$('mb').value}}});
-  error?msg('am',error.message):!data.session?startOtp(c.email,'signup'):msg('am',T('Account created.','खाता बन गया।'))}
- else{const{error}=await sb.auth.signInWithPassword(c);if(error)msg('am',error.message)}$('ab').disabled=false};
+  error?msg('am',/database error|already/i.test(error.message)?T('This email is already registered. Please log in instead.','यह ईमेल पहले से रजिस्टर है। कृपया लॉग इन करें।'):error.message):!data.session?startOtp(c.email,'signup'):msg('am',T('Account created.','खाता बन गया।'))}
+ else{setFresh();const{error}=await sb.auth.signInWithPassword(c);if(error)msg('am',error.message)}$('ab').disabled=false};
 $('fg').onclick=async e=>{e.preventDefault();if(!sb)return;if(!$('em').value)return msg('am',T('Enter your email first.','पहले अपना ईमेल डालें।'));const{error}=await sb.auth.resetPasswordForEmail($('em').value,{redirectTo:location.origin+location.pathname});error?msg('am',error.message):startOtp($('em').value,'recovery')};
 $('rs').onclick=async e=>{e.preventDefault();if(!sb)return;if(!$('em').value)return msg('am',T('Enter your email first.','पहले अपना ईमेल डालें।'));const{error}=await sb.auth.resend({type:'signup',email:$('em').value,options:{emailRedirectTo:location.origin+location.pathname}});error?msg('am',error.message):startOtp($('em').value,'signup')};
 let pend=null,rec=false;
 function startOtp(email,type){pend={email,type};$('auth').classList.add('hide');$('otp').classList.remove('hide');$('op').textContent=T('We sent a 6-digit code to '+email+' (if an account can use it). It can take a minute, so check spam too.','हमने '+email+' पर 6 अंकों का कोड भेजा है (अगर इस ईमेल का खाता है)। आने में एक मिनट लग सकता है, स्पैम भी देखें।');$('oc').value='';$('om').style.display='none'}
 $('obk').onclick=()=>{$('otp').classList.add('hide');$('auth').classList.remove('hide')};
-$('of').onsubmit=async e=>{e.preventDefault();$('ob').disabled=true;if(pend.type=='recovery')rec=true;
+$('of').onsubmit=async e=>{e.preventDefault();$('ob').disabled=true;if(pend.type=='recovery')rec=true;setFresh();
  const{error}=await sb.auth.verifyOtp({email:pend.email,token:$('oc').value.trim(),type:pend.type});
  if(error){rec=false;msg('om',T('That code did not work. Check it, or send a new code.','यह कोड काम नहीं किया। इसे जाँचें या नया कोड भेजें।'))}else{$('otp').classList.add('hide');if(pend.type=='recovery')$('rec').classList.remove('hide')}
  $('ob').disabled=false};
@@ -135,17 +136,38 @@ $('rf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateU
 $('dl').onclick=async()=>{if($('dc').value!=='DELETE')return msg('dm',T('Type DELETE in capital letters to confirm.','पुष्टि के लिए बड़े अक्षरों में DELETE लिखें।'));if(!confirm(T('Delete your account permanently?','क्या आप अपना खाता हमेशा के लिए हटाना चाहते हैं?')))return;$('dl').disabled=true;
  const{error}=await sb.rpc('delete_my_account');if(error){$('dl').disabled=false;return msg('dm',error.message)}
  prof=null;try{await sb.auth.signOut()}catch(x){}alert(T('Your account has been deleted.','आपका खाता हटा दिया गया है।'));location.reload()};
-$('out').onclick=()=>sb.auth.signOut();
+$('out').onclick=async()=>{try{await sb.from('device_sessions').delete().eq('sid',SID)}catch(e){}sb.auth.signOut()};
 if(sb)sb.auth.onAuthStateChange((ev,s)=>{user=s&&s.user;if(ev=='PASSWORD_RECOVERY'||rec){$('auth').classList.add('hide');$('otp').classList.add('hide');$('rec').classList.remove('hide');return}boot()});
-async function boot(){const on=!!user;$('auth').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);if(on)$('otp').classList.add('hide');$('out').classList.toggle('hide',!on);if(!on)return;
+
+function setFresh(){try{localStorage.setItem('sm_fresh',String(Date.now()))}catch(e){}}
+function isFresh(){try{return Date.now()-(+localStorage.getItem('sm_fresh')||0)<600000}catch(e){return false}}
+const SID=(()=>{try{let s=localStorage.getItem('sm_sid');if(!s){s=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random();localStorage.setItem('sm_sid',s)}return s}catch(e){return 'nostore-'+Math.random()}})();
+const MAXDEV=1;
+async function kicked(){try{localStorage.removeItem('sm_fresh')}catch(e){}clearInterval(window.__w);window.__w=null;try{await sb.auth.signOut()}catch(e){}msg('am',T('You were logged out because this account was opened on another device.','इस खाते को किसी दूसरे डिवाइस पर खोला गया, इसलिए आप लॉग आउट हो गए।'))}
+async function claimDevice(){
+ const{data:mine,error:e0}=await sb.from('device_sessions').select('sid').eq('sid',SID).maybeSingle();
+ if(e0)return true;
+ if(!mine){
+  if(!isFresh()){await kicked();return false}
+  const{error:e1}=await sb.from('device_sessions').insert({sid:SID});
+  if(e1&&e1.code!=='23505')return true;
+  try{localStorage.removeItem('sm_fresh')}catch(e){}
+  const{data:all}=await sb.from('device_sessions').select('sid,last_seen').order('last_seen',{ascending:false});
+  const drop=(all||[]).slice(MAXDEV).map(r=>r.sid);if(drop.length)await sb.from('device_sessions').delete().in('sid',drop);
+ }else await sb.from('device_sessions').update({last_seen:new Date().toISOString()}).eq('sid',SID);
+ if(!window.__w){window.__w=setInterval(watchDevice,25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)watchDevice()})}
+ return true}
+async function watchDevice(){if(!user)return;const{data,error}=await sb.from('device_sessions').select('sid').eq('sid',SID).maybeSingle();if(error)return;if(!data)await kicked();else sb.from('device_sessions').update({last_seen:new Date().toISOString()}).eq('sid',SID)}
+async function boot(){const on=!!user;$('auth').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);if(on)$('otp').classList.add('hide');$('out').classList.toggle('hide',!on);if(!on){clearInterval(window.__w);window.__w=null;return}
+ if(!(await claimDevice()))return;
  const{data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();prof=data;fill();if(!prof){const m=user.user_metadata||{};$('fn').value=m.full_name||m.name||'';$('mo').value=m.mobile||''}show(prof?'ov':'pr');hist();apply()}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
 function show(p){document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-selected',b.dataset.p==p));['ov','pl','hi','pr'].forEach(s=>$(s).classList.toggle('hide',s!=p));if(p=='ov')ov();const el=$(p);el.classList.remove('fx-rise');void el.offsetWidth;el.classList.add('fx-rise')}
 $('ex').onchange=()=>$('xo').classList.toggle('hide',$('ex').value!='Other');$('wk').onchange=()=>$('wt').classList.toggle('hide',$('wk').value!='yes');
 function fill(){if(!prof)return;const p=prof,e=EXAMS.includes(p.exam)?p.exam:'Other';$('fn').value=p.full_name||'';$('mo').value=p.mobile||'';$('ex').value=e;$('exo').value=e=='Other'?p.exam:'';$('ps').value=p.prep_start||'';$('ty').value=p.target_year||Y;$('ed').value=p.exam_date||'';$('sm').value=p.study_mode||'Self study';$('ma').value=p.material||'';$('wk').value=p.working?'yes':'no';$('ws').value=(p.work_start||'').slice(0,5);$('we').value=(p.work_end||'').slice(0,5);$('dh').value=p.daily_hours||'';$('ex').onchange();$('wk').onchange();$('pn').textContent=T('Update this any time.','इसे कभी भी बदल सकते हैं।')}
-$('pf').onsubmit=async e=>{e.preventDefault();const x=$('ex').value=='Other'?($('exo').value||'Other'):$('ex').value,w=$('wk').value=='yes';
- const row={id:user.id,full_name:$('fn').value,mobile:$('mo').value||null,exam:x,prep_start:$('ps').value||null,target_year:+$('ty').value,exam_date:$('ed').value||null,study_mode:$('sm').value,material:$('ma').value,working:w,work_start:w?$('ws').value||null:null,work_end:w?$('we').value||null:null,daily_hours:+$('dh').value||null,updated_at:new Date().toISOString()};
- const{error}=await sb.from('profiles').upsert(row);msg('pm',error?error.message:T('Saved.','सेव हो गया।'));if(!error){prof=row;show('ov')}};
+$('pf').onsubmit=async e=>{e.preventDefault();const dg=$('mo').value.replace(/\D/g,'');if($('mo').value&&dg.length<10)return msg('pm',T('Enter a valid 10-digit mobile number.','सही 10 अंकों का मोबाइल नंबर डालें।'));const x=$('ex').value=='Other'?($('exo').value||'Other'):$('ex').value,w=$('wk').value=='yes';
+ const row={id:user.id,full_name:$('fn').value,mobile:$('mo').value||null,mobile_key:dg.slice(-10)||null,exam:x,prep_start:$('ps').value||null,target_year:+$('ty').value,exam_date:$('ed').value||null,study_mode:$('sm').value,material:$('ma').value,working:w,work_start:w?$('ws').value||null:null,work_end:w?$('we').value||null:null,daily_hours:+$('dh').value||null,updated_at:new Date().toISOString()};
+ const{error}=await sb.from('profiles').upsert(row);msg('pm',error?(error.code==='23505'?T('This mobile number is already used by another account.','यह मोबाइल नंबर किसी दूसरे खाते में इस्तेमाल हो चुका है।'):error.message):T('Saved.','सेव हो गया।'));if(!error){prof=row;show('ov')}};
 function ov(){if(!prof)return;const nm=prof.full_name.split(' ')[0];$('hello').textContent=T('Hi '+nm+', '+prof.exam,'नमस्ते '+nm+', '+prof.exam);
  const d=prof.exam_date?Math.ceil((new Date(prof.exam_date+'T00:00:00')-new Date())/864e5):null,cd=$('cd');cd.textContent='';
  const h=document.createElement('h3'),pt=document.createElement('p');pt.className='fine';
@@ -160,10 +182,10 @@ function ov(){if(!prof)return;const nm=prof.full_name.split(' ')[0];$('hello').t
   const a=(d*prof.daily_hours).toFixed(0),b=(d*prof.daily_hours/n).toFixed(1),c=(n/d).toFixed(2);
   o.textContent=T('You have about '+a+' study hours left, which is '+b+' hours per topic. To finish them all, cover '+c+' topics a day.','आपके पास लगभग '+a+' घंटे बचे हैं, यानी हर टॉपिक के लिए '+b+' घंटे। सभी पूरे करने के लिए रोज़ '+c+' टॉपिक पूरे करें।')};$('tp').oninput=calc;calc()}
 $('mk').onclick=()=>{if(!prof)return;const H=+prof.daily_hours||0,subs=$('sb').value.split(',').map(s=>s.trim()).filter(Boolean),t=s=>{const[a,b]=s.split(':');return+a+b/60},f=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round(h%1*60)).padStart(2,'0'),COL=['#ff6b35','#14b8a6','#6d5bd0','#ffb703','#db2777'];
- const box=$('tt');box.classList.remove('hide');box.textContent='';if(!H||!subs.length){box.textContent=T('Add your daily study hours in Profile and at least one subject.','प्रोफ़ाइल में रोज़ के पढ़ाई के घंटे और कम से कम एक विषय जोड़ें।');return}
+ const box=$('tt');box.classList.remove('hide');box.textContent='';$('ta').classList.add('hide');if(!H||!subs.length){box.textContent=T('Add your daily study hours in Profile and at least one subject.','प्रोफ़ाइल में रोज़ के पढ़ाई के घंटे और कम से कम एक विषय जोड़ें।');return}
  const win=prof.working&&prof.work_start&&prof.work_end?[[6,t(prof.work_start)-1],[t(prof.work_end)+1,22]]:[[6,22]];let left=H,i=0;
  for(const[a,b]of win){let x=a;while(left>0&&x+.5<=b){const e=Math.min(x+1,b,x+left),r=document.createElement('div');r.className='slot';r.style.borderLeftColor=COL[i%COL.length];const s1=document.createElement('span');s1.textContent=f(x)+' – '+f(e);const s2=document.createElement('b');s2.textContent=subs[i%subs.length];r.append(s1,s2);box.appendChild(r);i++;left-=e-x;x=e}}
- const n=document.createElement('p');n.className='fine';n.textContent=left>0?T('Only '+(H-left).toFixed(1)+' of your '+H+' hours fit around your work timings.','आपके '+H+' घंटों में से सिर्फ़ '+(H-left).toFixed(1)+' घंटे आपके काम के समय के बीच फिट होते हैं।'):T('Take a short break between blocks.','हर ब्लॉक के बीच थोड़ा आराम करें।');box.appendChild(n)};
+ const n=document.createElement('p');n.className='fine';n.textContent=left>0?T('Only '+(H-left).toFixed(1)+' of your '+H+' hours fit around your work timings.','आपके '+H+' घंटों में से सिर्फ़ '+(H-left).toFixed(1)+' घंटे आपके काम के समय के बीच फिट होते हैं।'):T('Take a short break between blocks.','हर ब्लॉक के बीच थोड़ा आराम करें।');box.appendChild(n);$('ta').classList.toggle('hide',!box.querySelector('.slot'))};
 async function hist(){if(!sb||!user)return;const{data,error}=await sb.from('analyses').select('*').order('created_at',{ascending:false});const l=$('hl');l.textContent='';
  if(error||!data||!data.length){l.innerHTML='<div class="card c2 empty"><div class="em">📭</div><p>'+T('No analyses yet.','अभी कोई विश्लेषण नहीं है।')+'</p><p class="fine">'+T("When Syllamap's paper analysis opens, each one you run will be saved here.",'जब Syllamap का प्रश्नपत्र विश्लेषण शुरू होगा, तो आपके हर विश्लेषण यहाँ सेव होंगे।')+'</p></div>';return}
  data.forEach(a=>{const d=document.createElement('div');d.className='card';d.textContent=(a.title||a.exam||'Analysis')+' · '+new Date(a.created_at).toLocaleDateString();l.appendChild(d)})}
@@ -180,4 +202,5 @@ function apply(){const l=window.hi()?'hi':'en';document.documentElement.lang=l;
  const show=()=>{b.textContent=d.dataset.theme==='dark'?'☀️':'🌙';b.setAttribute('aria-pressed',d.dataset.theme==='dark')};
  b.onclick=()=>{const t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}show()};show()})();
 </script><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7b8eb86764e64eb19921004c4e964f4c"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="tt.js" defer></script>
 </body></html>
