@@ -39,7 +39,7 @@ img#pv{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;m
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9/dist/umd/supabase.js"></script>
 <script>
-const sb=supabase.createClient("https://prgbzkascygyzstsuore.supabase.co","sb_publishable_GiNeTcOMeQZp2k-UiKUQHw_GyfOrY_a");
+const sb=supabase.createClient("https://prgbzkascygyzstsuore.supabase.co","sb_publishable_GiNeTcOMeQZp2k-UiKUQHw_GyfOrY_a",{auth:{storageKey:"sb-admin-auth"}});
 const $=id=>document.getElementById(id),msg=(id,t)=>{const m=$(id);m.textContent=t;m.style.display='block'};
 let photo=null,mail='';
 sb.auth.onAuthStateChange((e,s)=>{if(s){$('lg').classList.add('hide');$('ad').classList.remove('hide');load()}else{$('ad').classList.add('hide');$('lg').classList.remove('hide')}});
